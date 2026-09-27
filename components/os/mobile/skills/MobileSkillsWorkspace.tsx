@@ -8,8 +8,12 @@ import {
   developerSnapshot,
   engineeringStackComments,
   engineeringStackSourceRows,
+  engineeringTags,
   skillExplorerFiles,
   skillMatrix,
+  stackSummary,
+  skillsCurrentFocus,
+  skillsRecentlyUsed,
   skillsTools,
   skillsTerminalFocus,
 } from "@/data/skills";
@@ -255,6 +259,101 @@ function ExplorerDrawer({
   );
 }
 
+function InspectorDrawer({ onClose }: { onClose: () => void }) {
+  const maxCount = Math.max(...stackSummary.map(([, count]) => Number(count)));
+
+  return (
+    <>
+      <button
+        aria-label="Close Skills Inspector"
+        className={styles.drawerBackdrop}
+        onClick={onClose}
+        type="button"
+      />
+      <aside
+        aria-label="Skills Inspector"
+        aria-modal="true"
+        className={`${styles.drawer} ${styles.rightDrawer}`}
+        role="dialog"
+      >
+        <header className={styles.inspectorHeader}>
+          <b>SKILLS INSPECTOR</b>
+          <button aria-label="Close Skills Inspector" onClick={onClose} type="button">×</button>
+        </header>
+        <div className={styles.inspectorScroll}>
+          <section className={styles.inspectorSection}>
+            <header>$ stack --summary</header>
+            <div className={styles.summaryRows}>
+              {stackSummary.map(([label, count, level]) => (
+                <div className={styles.summaryRow} key={label}>
+                  <span><i aria-hidden="true">●</i>{label}</span>
+                  <b>{count}</b>
+                  <span aria-hidden="true" className={styles.summaryTrack}>
+                    <i style={{ width: `${(Number(count) / maxCount) * 100}%` }} />
+                  </span>
+                  <em className={level === "Intermediate" ? styles.intermediate : ""}>
+                    <i aria-hidden="true">●</i>{level}
+                  </em>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className={styles.inspectorSection}>
+            <header>$ current_focus --overview</header>
+            <div className={styles.focusRows}>
+              {skillsCurrentFocus.map(([label, value]) => (
+                <div className={styles.focusRow} key={label}>
+                  <span>{label}</span>
+                  <i aria-hidden="true"><b style={{ width: `${value}%` }} /></i>
+                  <em>{value}%</em>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className={styles.inspectorSplit}>
+            <section className={styles.inspectorSection}>
+              <header>$ recently_used --top</header>
+              <div className={styles.recentRows}>
+                {skillsRecentlyUsed.map(([name, time]) => (
+                  <p key={name}>
+                    <i aria-hidden="true">●</i><span>{name}</span><time>{time}</time>
+                  </p>
+                ))}
+              </div>
+            </section>
+            <section className={styles.inspectorSection}>
+              <header>$ tags --engineer</header>
+              <div className={styles.tags}>
+                {engineeringTags.map((tag) => <span key={tag}>{tag}</span>)}
+              </div>
+            </section>
+          </div>
+
+          <section className={`${styles.inspectorSection} ${styles.actions}`}>
+            <header>$ actions --quick</header>
+            <div>
+              <a href="https://sambit.dev/resume.pdf" rel="noreferrer" target="_blank">
+                <TerminalIcon name="file-text" />Open Resume
+              </a>
+              <a href="https://github.com/NoobSambit" rel="noreferrer" target="_blank">
+                <TerminalIcon name="github" />GitHub
+              </a>
+              <a href="/projects"><TerminalIcon name="folder" />Projects</a>
+              <a href="/about"><TerminalIcon name="user" />About</a>
+              <button aria-disabled="true" disabled type="button"><span aria-hidden="true">▤</span>Learning Roadmap</button>
+              <a href="https://sambit.dev/resume.pdf" rel="noreferrer" target="_blank">
+                <span aria-hidden="true">⇩</span>Download CV
+              </a>
+            </div>
+          </section>
+        </div>
+      </aside>
+    </>
+  );
+}
+
 export function MobileSkillsWorkspace() {
   const [activeFile, setActiveFile] = useState("engineering_stack.ts");
   const [openFiles, setOpenFiles] = useState(["engineering_stack.ts"]);
@@ -364,10 +463,7 @@ export function MobileSkillsWorkspace() {
         <ExplorerDrawer activeFile={activeFile} onClose={() => setPanel(null)} onSelectFile={selectFile} />
       ) : null}
       {panel === "inspector" ? (
-        <div aria-label="Skills Inspector drawer" className={styles.drawerPlaceholder}>
-          <button onClick={() => setPanel(null)} type="button">Close Skills Inspector</button>
-          <p>$ stack --summary</p>
-        </div>
+        <InspectorDrawer onClose={() => setPanel(null)} />
       ) : null}
     </div>
   );
