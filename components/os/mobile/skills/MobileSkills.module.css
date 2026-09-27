@@ -18,7 +18,7 @@
   min-width: 0;
   height: 100vh;
   height: 100dvh;
-  grid-template-rows: 52px 33px minmax(0, 1fr) 40px;
+  grid-template-rows: 52px 33px minmax(0, 1fr) 46px;
   padding-top: env(safe-area-inset-top);
   padding-bottom: calc(58px + env(safe-area-inset-bottom));
   overflow: hidden;
@@ -161,6 +161,10 @@
 .paneActive {
   box-shadow: inset 0 -3px var(--cyan);
   color: var(--cyan);
+}
+
+.filesButton:not(.paneActive) > span {
+  display: none;
 }
 
 .filePath {
@@ -322,6 +326,11 @@
   white-space: pre-wrap;
 }
 
+.code li:nth-child(n + 2):nth-child(-n + 13) {
+  padding-left: 14px;
+  text-indent: -7px;
+}
+
 .code li::before {
   position: absolute;
   right: calc(100% + 8px);
@@ -410,7 +419,10 @@
 .matrixLine {
   display: grid;
   min-width: 0;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.88fr) minmax(0, 1fr) minmax(0, 1.27fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.88fr) minmax(
+      0,
+      1fr
+    ) minmax(0, 1.27fr);
   align-items: center;
   column-gap: 4px;
   padding: 0 8px;
@@ -569,7 +581,7 @@
 .terminalDock {
   z-index: 35;
   min-width: 0;
-  margin: 0 9px 9px;
+  margin: 0 9px 8px;
   overflow: hidden;
   border: 1px solid var(--cyan);
   border-radius: 4px;
@@ -604,6 +616,10 @@
 
 .terminalExpanded {
   height: 150px;
+}
+
+.terminalOpen {
+  grid-template-rows: 52px 33px minmax(0, 1fr) 158px;
 }
 
 .terminalHeader {
@@ -742,6 +758,11 @@
   border-color: var(--cyan);
 }
 
+.terminalOpen .drawer,
+.terminalOpen .drawerBackdrop {
+  bottom: calc(58px + env(safe-area-inset-bottom) + 166px);
+}
+
 .drawerHeader {
   display: flex;
   min-width: 0;
@@ -834,7 +855,10 @@
 .summaryRow {
   display: grid;
   min-height: 22px;
-  grid-template-columns: minmax(0, 1fr) 15px minmax(36px, 0.7fr) minmax(69px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) 15px minmax(36px, 0.7fr) minmax(
+      69px,
+      0.9fr
+    );
   align-items: center;
   gap: 5px;
   color: #c8d5dc;
@@ -1232,7 +1256,10 @@
   }
 
   .matrixLine {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.78fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.78fr) minmax(
+        0,
+        0.9fr
+      ) minmax(0, 1.2fr);
     column-gap: 2px;
     padding-right: 5px;
     padding-left: 5px;
@@ -1269,6 +1296,20 @@
 
   .inspectorSplit {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 340px) {
+  .matrixLine {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.72fr) minmax(
+        0,
+        0.88fr
+      ) minmax(0, 1.25fr);
+  }
+
+  .matrixHead,
+  .matrixMain {
+    font-size: 7px;
   }
 }
 

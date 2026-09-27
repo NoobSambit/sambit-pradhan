@@ -27,9 +27,17 @@ function fileType(file: string) {
 
 function ConfidenceMeter({ value }: { value: number }) {
   return (
-    <span aria-label={`${value} out of 10 confidence`} className={styles.rating}>
+    <span
+      aria-label={`${value} out of 10 confidence`}
+      className={styles.rating}
+      role="img"
+    >
       {Array.from({ length: 10 }, (_, index) => (
-        <i aria-hidden="true" className={index < value ? styles.filled : ""} key={index} />
+        <i
+          aria-hidden="true"
+          className={index < value ? styles.filled : ""}
+          key={index}
+        />
       ))}
     </span>
   );
@@ -46,13 +54,16 @@ function EngineeringSource() {
         　<span className={styles.property}>{property}</span>: [
         {values.map((value, index) => (
           <span key={value}>
-            <em>'{value}'</em>{index < values.length - 1 ? ", " : ""}
+            <em>'{value}'</em>
+            {index < values.length - 1 ? ", " : ""}
           </span>
         ))}
         ],
       </>
     )),
-    <>{"}"} <span className={styles.keyword}>as const</span>;</>,
+    <>
+      {"}"} <span className={styles.keyword}>as const</span>;
+    </>,
     <></>,
     ...engineeringStackComments.map((comment) => (
       <span className={styles.comment}>{comment}</span>
@@ -72,29 +83,44 @@ function Matrix() {
   return (
     <section aria-label="Skills matrix" className={styles.matrix}>
       <header>$ skills --matrix</header>
-      <div aria-hidden="true" className={`${styles.matrixLine} ${styles.matrixHead}`}>
+      <div
+        aria-hidden="true"
+        className={`${styles.matrixLine} ${styles.matrixHead}`}
+      >
         <span>Technology</span>
         <span>Experience</span>
         <span>Confidence</span>
         <span>Production</span>
       </div>
       <div className={styles.matrixRows}>
-        {skillMatrix.map(([name, experience, confidence, usage, level, lastUsed]) => (
-          <div className={styles.matrixRow} key={name}>
-            <div className={`${styles.matrixLine} ${styles.matrixMain}`}>
-              <span className={styles.technology}><i aria-hidden="true">●</i>{name}</span>
-              <span className={styles.experience}>{experience}</span>
-              <ConfidenceMeter value={confidence} />
-              <span className={usage === "Production Ready" ? styles.production : styles.growth}>
-                <i aria-hidden="true">●</i>{usage}
-              </span>
+        {skillMatrix.map(
+          ([name, experience, confidence, usage, level, lastUsed]) => (
+            <div className={styles.matrixRow} key={name}>
+              <div className={`${styles.matrixLine} ${styles.matrixMain}`}>
+                <span className={styles.technology}>
+                  <i aria-hidden="true">●</i>
+                  {name}
+                </span>
+                <span className={styles.experience}>{experience}</span>
+                <ConfidenceMeter value={confidence} />
+                <span
+                  className={
+                    usage === "Production Ready"
+                      ? styles.production
+                      : styles.growth
+                  }
+                >
+                  <i aria-hidden="true">●</i>
+                  {usage}
+                </span>
+              </div>
+              <div className={styles.matrixMeta}>
+                <span>Level · {level}</span>
+                <span>Last used · {lastUsed}</span>
+              </div>
             </div>
-            <div className={styles.matrixMeta}>
-              <span>Level · {level}</span>
-              <span>Last used · {lastUsed}</span>
-            </div>
-          </div>
-        ))}
+          ),
+        )}
       </div>
     </section>
   );
@@ -142,9 +168,10 @@ function SkillsTerminal({
 }) {
   if (!expanded) {
     return (
-      <section className={styles.terminalDock}>
+      <section className={styles.terminalDock} id="mobile-skills-terminal">
         <button
           aria-expanded={false}
+          aria-controls="mobile-skills-terminal"
           aria-label="Expand terminal"
           className={styles.terminalCollapsed}
           onClick={onToggle}
@@ -159,25 +186,47 @@ function SkillsTerminal({
   }
 
   return (
-    <section className={`${styles.terminalDock} ${styles.terminalExpanded}`}>
+    <section
+      className={`${styles.terminalDock} ${styles.terminalExpanded}`}
+      id="mobile-skills-terminal"
+    >
       <header className={styles.terminalHeader}>
         <nav aria-label="Terminal views" className={styles.terminalTabs}>
           <b>TERMINAL</b>
           <span>OUTPUT</span>
-          <span>PROBLEMS <small>0</small></span>
+          <span>
+            PROBLEMS <small>0</small>
+          </span>
           <span>DEBUG CONSOLE</span>
         </nav>
         <div className={styles.terminalTools}>
           <span className={styles.shellPill}>zsh</span>
-          <button aria-label="New terminal unavailable" disabled type="button">＋</button>
-          <button aria-label="Split terminal unavailable" disabled type="button">◫</button>
-          <button aria-expanded={true} aria-label="Collapse terminal" onClick={onToggle} type="button">⌄</button>
+          <button aria-label="New terminal unavailable" disabled type="button">
+            ＋
+          </button>
+          <button
+            aria-label="Split terminal unavailable"
+            disabled
+            type="button"
+          >
+            ◫
+          </button>
+          <button
+            aria-expanded={true}
+            aria-label="Collapse terminal"
+            onClick={onToggle}
+            type="button"
+          >
+            ⌄
+          </button>
         </div>
       </header>
       <div className={styles.terminalOutput}>
         <p>
           <b>developer@sambit:~/skills$</b> echo $CURRENT_FOCUS
-          {skillsTerminalFocus.map((focus) => <span key={focus}>{focus}</span>)}
+          {skillsTerminalFocus.map((focus) => (
+            <span key={focus}>{focus}</span>
+          ))}
           <b>developer@sambit:~/skills$</b> <i aria-hidden="true" />
         </p>
       </div>
@@ -206,20 +255,39 @@ function ExplorerDrawer({
         aria-label="Explorer"
         aria-modal="true"
         className={`${styles.drawer} ${styles.leftDrawer}`}
+        id="mobile-skills-explorer"
         role="dialog"
       >
         <header className={styles.drawerHeader}>
           <b>EXPLORER</b>
           <div>
-            <button aria-label="New file unavailable" disabled type="button">＋</button>
-            <button aria-label="More Explorer actions unavailable" disabled type="button">•••</button>
-            <button aria-label="Close Explorer" onClick={onClose} type="button">×</button>
+            <button aria-label="New file unavailable" disabled type="button">
+              ＋
+            </button>
+            <button
+              aria-label="More Explorer actions unavailable"
+              disabled
+              type="button"
+            >
+              •••
+            </button>
+            <button aria-label="Close Explorer" onClick={onClose} type="button">
+              ×
+            </button>
           </div>
         </header>
         <div className={styles.drawerScroll}>
           <div className={styles.fileTree}>
-            <div className={styles.treeFolder}><span>⌄</span><TerminalIcon name="folder" />PORTFOLIO/</div>
-            <div className={`${styles.treeFolder} ${styles.nestedFolder}`}><span>⌄</span><TerminalIcon name="folder" />skills</div>
+            <div className={styles.treeFolder}>
+              <span>⌄</span>
+              <TerminalIcon name="folder" />
+              PORTFOLIO/
+            </div>
+            <div className={`${styles.treeFolder} ${styles.nestedFolder}`}>
+              <span>⌄</span>
+              <TerminalIcon name="folder" />
+              skills
+            </div>
             {skillExplorerFiles.map(([type, file, status]) => (
               <button
                 aria-current={activeFile === file ? "page" : undefined}
@@ -230,14 +298,22 @@ function ExplorerDrawer({
               >
                 <i>{type}</i>
                 <span>{file}</span>
-                <b className={status === "M" ? styles.modified : styles.fileStatus}>{status}</b>
+                <b
+                  className={
+                    status === "M" ? styles.modified : styles.fileStatus
+                  }
+                >
+                  {status}
+                </b>
               </button>
             ))}
           </div>
           <section className={styles.snapshot}>
             <h2>DEVELOPER SNAPSHOT　⌘</h2>
             <div className={styles.snapshotIdentity}>
-              <span className={styles.avatar}>{developerSnapshot.initials}</span>
+              <span className={styles.avatar}>
+                {developerSnapshot.initials}
+              </span>
               <p>
                 <b>{developerSnapshot.name}</b>
                 <span>{developerSnapshot.role}</span>
@@ -245,7 +321,9 @@ function ExplorerDrawer({
               </p>
             </div>
             <ul>
-              {developerSnapshot.traits.map((trait) => <li key={trait}>{trait}</li>)}
+              {developerSnapshot.traits.map((trait) => (
+                <li key={trait}>{trait}</li>
+              ))}
             </ul>
             <footer>
               <b>Current Focus</b>
@@ -274,11 +352,18 @@ function InspectorDrawer({ onClose }: { onClose: () => void }) {
         aria-label="Skills Inspector"
         aria-modal="true"
         className={`${styles.drawer} ${styles.rightDrawer}`}
+        id="mobile-skills-inspector"
         role="dialog"
       >
         <header className={styles.inspectorHeader}>
           <b>SKILLS INSPECTOR</b>
-          <button aria-label="Close Skills Inspector" onClick={onClose} type="button">×</button>
+          <button
+            aria-label="Close Skills Inspector"
+            onClick={onClose}
+            type="button"
+          >
+            ×
+          </button>
         </header>
         <div className={styles.inspectorScroll}>
           <section className={styles.inspectorSection}>
@@ -286,13 +371,23 @@ function InspectorDrawer({ onClose }: { onClose: () => void }) {
             <div className={styles.summaryRows}>
               {stackSummary.map(([label, count, level]) => (
                 <div className={styles.summaryRow} key={label}>
-                  <span><i aria-hidden="true">●</i>{label}</span>
+                  <span>
+                    <i aria-hidden="true">●</i>
+                    {label}
+                  </span>
                   <b>{count}</b>
                   <span aria-hidden="true" className={styles.summaryTrack}>
-                    <i style={{ width: `${(Number(count) / maxCount) * 100}%` }} />
+                    <i
+                      style={{ width: `${(Number(count) / maxCount) * 100}%` }}
+                    />
                   </span>
-                  <em className={level === "Intermediate" ? styles.intermediate : ""}>
-                    <i aria-hidden="true">●</i>{level}
+                  <em
+                    className={
+                      level === "Intermediate" ? styles.intermediate : ""
+                    }
+                  >
+                    <i aria-hidden="true">●</i>
+                    {level}
                   </em>
                 </div>
               ))}
@@ -305,7 +400,9 @@ function InspectorDrawer({ onClose }: { onClose: () => void }) {
               {skillsCurrentFocus.map(([label, value]) => (
                 <div className={styles.focusRow} key={label}>
                   <span>{label}</span>
-                  <i aria-hidden="true"><b style={{ width: `${value}%` }} /></i>
+                  <i aria-hidden="true">
+                    <b style={{ width: `${value}%` }} />
+                  </i>
                   <em>{value}%</em>
                 </div>
               ))}
@@ -318,7 +415,9 @@ function InspectorDrawer({ onClose }: { onClose: () => void }) {
               <div className={styles.recentRows}>
                 {skillsRecentlyUsed.map(([name, time]) => (
                   <p key={name}>
-                    <i aria-hidden="true">●</i><span>{name}</span><time>{time}</time>
+                    <i aria-hidden="true">●</i>
+                    <span>{name}</span>
+                    <time>{time}</time>
                   </p>
                 ))}
               </div>
@@ -326,7 +425,9 @@ function InspectorDrawer({ onClose }: { onClose: () => void }) {
             <section className={styles.inspectorSection}>
               <header>$ tags --engineer</header>
               <div className={styles.tags}>
-                {engineeringTags.map((tag) => <span key={tag}>{tag}</span>)}
+                {engineeringTags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
               </div>
             </section>
           </div>
@@ -334,16 +435,38 @@ function InspectorDrawer({ onClose }: { onClose: () => void }) {
           <section className={`${styles.inspectorSection} ${styles.actions}`}>
             <header>$ actions --quick</header>
             <div>
-              <a href="https://sambit.dev/resume.pdf" rel="noreferrer" target="_blank">
-                <TerminalIcon name="file-text" />Open Resume
+              <a
+                href="https://sambit.dev/resume.pdf"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <TerminalIcon name="file-text" />
+                Open Resume
               </a>
-              <a href="https://github.com/NoobSambit" rel="noreferrer" target="_blank">
-                <TerminalIcon name="github" />GitHub
+              <a
+                href="https://github.com/NoobSambit"
+                rel="noreferrer"
+                target="_blank"
+              >
+                <TerminalIcon name="github" />
+                GitHub
               </a>
-              <a href="/projects"><TerminalIcon name="folder" />Projects</a>
-              <a href="/about"><TerminalIcon name="user" />About</a>
-              <button aria-disabled="true" disabled type="button"><span aria-hidden="true">▤</span>Learning Roadmap</button>
-              <a href="https://sambit.dev/resume.pdf" rel="noreferrer" target="_blank">
+              <a href="/projects">
+                <TerminalIcon name="folder" />
+                Projects
+              </a>
+              <a href="/about">
+                <TerminalIcon name="user" />
+                About
+              </a>
+              <button aria-disabled="true" disabled type="button">
+                <span aria-hidden="true">▤</span>Learning Roadmap
+              </button>
+              <a
+                href="https://sambit.dev/resume.pdf"
+                rel="noreferrer"
+                target="_blank"
+              >
                 <span aria-hidden="true">⇩</span>Download CV
               </a>
             </div>
@@ -362,12 +485,19 @@ export function MobileSkillsWorkspace() {
 
   const selectFile = (file: string) => {
     setActiveFile(file);
-    setOpenFiles((current) => current.includes(file) ? current : [...current, file]);
+    setOpenFiles((current) =>
+      current.includes(file) ? current : [...current, file],
+    );
     setPanel(null);
   };
 
   const togglePanel = (nextPanel: Exclude<SkillsPanel, null>) => {
-    setPanel((current) => current === nextPanel ? null : nextPanel);
+    setPanel((current) => (current === nextPanel ? null : nextPanel));
+  };
+
+  const toggleTerminal = () => {
+    if (!terminalExpanded) setPanel(null);
+    setTerminalExpanded(!terminalExpanded);
   };
 
   useEffect(() => {
@@ -380,24 +510,34 @@ export function MobileSkillsWorkspace() {
   }, [panel]);
 
   return (
-    <div className={styles.root}>
+    <div
+      className={`${styles.root} ${terminalExpanded ? styles.terminalOpen : ""}`}
+    >
       <header className={styles.topbar}>
         <a aria-label="Sambit OS home" className={styles.brand} href="/">
           <span className={styles.brandMark}>SP_</span>
           <strong>Sambit OS</strong>
         </a>
         <span className={styles.path}>~/skills</span>
-        <button aria-label="Search this workspace" className={styles.search} type="button">
+        <button
+          aria-label="Search this workspace"
+          className={styles.search}
+          type="button"
+        >
           <TerminalIcon name="search" />
         </button>
-        <span className={styles.online}><i aria-hidden="true" />ONLINE</span>
+        <span className={styles.online}>
+          <i aria-hidden="true" />
+          ONLINE
+        </span>
       </header>
 
       <div className={styles.workspaceBar}>
         <button
           aria-expanded={panel === "explorer"}
+          aria-controls="mobile-skills-explorer"
           aria-label="Toggle Explorer"
-          className={`${styles.paneButton} ${panel === "explorer" ? styles.paneActive : ""}`}
+          className={`${styles.paneButton} ${styles.filesButton} ${panel === "explorer" ? styles.paneActive : ""}`}
           onClick={() => togglePanel("explorer")}
           type="button"
         >
@@ -405,16 +545,20 @@ export function MobileSkillsWorkspace() {
           <span>FILES</span>
         </button>
         <div aria-live="polite" className={styles.filePath}>
-          <span>skills /</span><b>{activeFile}</b>
+          <span>skills /</span>
+          <b>{activeFile}</b>
         </div>
         <button
           aria-expanded={panel === "inspector"}
+          aria-controls="mobile-skills-inspector"
           aria-label="Toggle Skills Inspector"
           className={`${styles.paneButton} ${styles.inspectButton} ${panel === "inspector" ? styles.paneActive : ""}`}
           onClick={() => togglePanel("inspector")}
           type="button"
         >
-          <span aria-hidden="true">◫</span><span>INSPECT</span><span aria-hidden="true">→</span>
+          <span aria-hidden="true">◫</span>
+          <span>INSPECT</span>
+          <span aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -429,14 +573,26 @@ export function MobileSkillsWorkspace() {
                 onClick={() => selectFile(file)}
                 type="button"
               >
-                <i>{fileType(file)}</i><span>{file}</span>
-                <b aria-label={file === "engineering_stack.ts" ? "Modified" : undefined}>
+                <i>{fileType(file)}</i>
+                <span>{file}</span>
+                <b
+                  aria-label={
+                    file === "engineering_stack.ts" ? "Modified" : undefined
+                  }
+                >
                   {file === "engineering_stack.ts" ? "●" : "×"}
                 </b>
               </button>
             ))}
           </div>
-          <button aria-label="New editor tab unavailable" className={styles.newTab} disabled type="button">＋</button>
+          <button
+            aria-label="New editor tab unavailable"
+            className={styles.newTab}
+            disabled
+            type="button"
+          >
+            ＋
+          </button>
         </nav>
 
         <section aria-label={`${activeFile} editor`} className={styles.editor}>
@@ -456,11 +612,15 @@ export function MobileSkillsWorkspace() {
         <EvidenceLog />
       </main>
 
-      <SkillsTerminal expanded={terminalExpanded} onToggle={() => setTerminalExpanded((value) => !value)} />
+      <SkillsTerminal expanded={terminalExpanded} onToggle={toggleTerminal} />
       <MobileGlobalNav />
 
       {panel === "explorer" ? (
-        <ExplorerDrawer activeFile={activeFile} onClose={() => setPanel(null)} onSelectFile={selectFile} />
+        <ExplorerDrawer
+          activeFile={activeFile}
+          onClose={() => setPanel(null)}
+          onSelectFile={selectFile}
+        />
       ) : null}
       {panel === "inspector" ? (
         <InspectorDrawer onClose={() => setPanel(null)} />
