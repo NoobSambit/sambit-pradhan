@@ -70,3 +70,82 @@ export const engineeringTags = [
   "Cloud",
   "Production",
 ];
+
+export const engineeringStackSourceRows = [
+  ["languages", ["TypeScript", "Python", "SQL", "Go", "Java"]],
+  ["frameworks", ["Next.js", "FastAPI", "Express.js", "React", "TailwindCSS"]],
+  ["backend", ["Node.js", "NestJS", "GraphQL", "REST", "WebSockets"]],
+  ["frontend", ["Next.js", "React", "TypeScript", "Zustand", "TanStack Query"]],
+  ["databases", ["PostgreSQL", "MongoDB", "Redis", "Prisma", "SQLite"]],
+  ["cloud", ["AWS", "Vercel", "Cloudflare", "S3", "Lambda"]],
+  ["devops", ["Docker", "Kubernetes", "GitHub Actions", "Nginx", "Terraform"]],
+  ["ai", ["OpenAI", "LangChain", "RAG", "Vector DB", "Pinecone", "LlamaIndex"]],
+  ["testing", ["Jest", "PyTest", "Playwright", "Postman", "K6"]],
+  ["architecture", ["Microservices", "Event Driven", "Serverless", "CI/CD"]],
+  ["currentLearning", ["Distributed Systems", "Kubernetes", "LLM Engineering"]],
+  ["principles", ["Clean", "Simple", "Observable", "Secure", "DX"]],
+] as const;
+
+export const engineeringStackComments = [
+  "// Continuously evolving. Shipping daily.",
+  "// Building systems that solve real-world problems at scale.",
+] as const;
+
+export const skillsCurrentFocus = [
+  ["Production Backend", 90],
+  ["Distributed Systems", 70],
+  ["AI Systems", 65],
+  ["Developer Experience", 80],
+  ["LLM Infrastructure", 55],
+] as const;
+
+export const skillsRecentlyUsed = [
+  ["Node.js", "2h ago"],
+  ["FastAPI", "2h ago"],
+  ["Next.js", "1d ago"],
+  ["PostgreSQL", "3h ago"],
+  ["Docker", "4h ago"],
+  ["LangChain", "1d ago"],
+  ["GitHub Actions", "2d ago"],
+  ["Redis", "3h ago"],
+] as const;
+
+export const skillsTools = [
+  "git　 2.44.0",
+  "figma　 latest",
+  "aws-cli　 2.15.0",
+  "docker　 24.0.6",
+  "jira　 latest",
+  "k9s　 latest",
+  "cursor　 latest",
+  "linux　 (arch)",
+  "htop　 latest",
+  "vscode　 latest",
+  "warp　 latest",
+  "jq　 latest",
+  "postman　 latest",
+  "github-cli　latest",
+  "ripgrep　latest",
+] as const;
+
+export const skillsTerminalFocus = [
+  "Backend Architecture",
+  "AI Systems",
+  "Production APIs",
+  "Developer Tooling",
+  "System Design",
+] as const;
+
+export const developerSnapshot = {
+  initials: "SP",
+  name: "Sambit Pradhan",
+  role: "Backend Engineer",
+  traits: [
+    "◉ Backend-first",
+    "◇ System Design",
+    "✦ AI Engineering",
+    "▣ Production Mindset",
+  ],
+  focus: "Building Developer Operating System",
+  availability: "Open to Opportunities",
+} as const;

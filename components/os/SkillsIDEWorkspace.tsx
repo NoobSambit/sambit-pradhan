@@ -3,10 +3,17 @@
 import { useState, type ReactNode } from "react";
 import {
   certifications,
+  developerSnapshot,
+  engineeringStackComments,
+  engineeringStackSourceRows,
   engineeringTags,
   skillExplorerFiles,
   skillMatrix,
   stackSummary,
+  skillsCurrentFocus,
+  skillsRecentlyUsed,
+  skillsTerminalFocus,
+  skillsTools,
 } from "@/data/skills";
 
 type ActivityName =
@@ -106,66 +113,27 @@ function SourceCode({ activeFile }: { activeFile: string }) {
         <small>Coming soon</small>
       </div>
     );
-  const rows = [
+  const rows: ReactNode[] = [
     <>
-      export const <b>EngineeringStack</b> = {"{"}
+      <span className="skills-keyword">export const</span>{" "}
+      <b>EngineeringStack</b> = {"{"}
     </>,
-    <>
-      　languages: [<em>'TypeScript'</em>, <em>'Python'</em>, <em>'SQL'</em>,{" "}
-      <em>'Go'</em>, <em>'Java'</em>],
-    </>,
-    <>
-      　frameworks: [<em>'Next.js'</em>, <em>'FastAPI'</em>,{" "}
-      <em>'Express.js'</em>, <em>'React'</em>, <em>'TailwindCSS'</em>],
-    </>,
-    <>
-      　backend: [<em>'Node.js'</em>, <em>'NestJS'</em>, <em>'GraphQL'</em>,{" "}
-      <em>'REST'</em>, <em>'WebSockets'</em>],
-    </>,
-    <>
-      　frontend: [<em>'Next.js'</em>, <em>'React'</em>, <em>'TypeScript'</em>,{" "}
-      <em>'Zustand'</em>, <em>'TanStack Query'</em>],
-    </>,
-    <>
-      　databases: [<em>'PostgreSQL'</em>, <em>'MongoDB'</em>, <em>'Redis'</em>,{" "}
-      <em>'Prisma'</em>, <em>'SQLite'</em>],
-    </>,
-    <>
-      　cloud: [<em>'AWS'</em>, <em>'Vercel'</em>, <em>'Cloudflare'</em>,{" "}
-      <em>'S3'</em>, <em>'Lambda'</em>],
-    </>,
-    <>
-      　devops: [<em>'Docker'</em>, <em>'Kubernetes'</em>,{" "}
-      <em>'GitHub Actions'</em>, <em>'Nginx'</em>, <em>'Terraform'</em>],
-    </>,
-    <>
-      　ai: [<em>'OpenAI'</em>, <em>'LangChain'</em>, <em>'RAG'</em>,{" "}
-      <em>'Vector DB'</em>, <em>'Pinecone'</em>, <em>'LlamaIndex'</em>],
-    </>,
-    <>
-      　testing: [<em>'Jest'</em>, <em>'PyTest'</em>, <em>'Playwright'</em>,{" "}
-      <em>'Postman'</em>, <em>'K6'</em>],
-    </>,
-    <>
-      　architecture: [<em>'Microservices'</em>, <em>'Event Driven'</em>,{" "}
-      <em>'Serverless'</em>, <em>'CI/CD'</em>],
-    </>,
-    <>
-      　currentLearning: [<em>'Distributed Systems'</em>, <em>'Kubernetes'</em>,{" "}
-      <em>'LLM Engineering'</em>],
-    </>,
-    <>
-      　principles: [<em>'Clean'</em>, <em>'Simple'</em>, <em>'Observable'</em>,{" "}
-      <em>'Secure'</em>, <em>'DX'</em>],
-    </>,
-    <>{"}"} as const;</>,
+    ...engineeringStackSourceRows.map(([property, values]) => (
+      <>
+        　<span className="skills-property">{property}</span>: [
+        {values.map((value, index) => (
+          <span key={value}>
+            <em>'{value}'</em>{index < values.length - 1 ? ", " : ""}
+          </span>
+        ))}
+        ],
+      </>
+    )),
+    <>{"}"} <span className="skills-keyword">as const</span>;</>,
     <></>,
-    <span className="skills-comment">
-      // Continuously evolving. Shipping daily.
-    </span>,
-    <span className="skills-comment">
-      // Building systems that solve real-world problems at scale.
-    </span>,
+    ...engineeringStackComments.map((comment) => (
+      <span className="skills-comment">{comment}</span>
+    )),
   ];
   return (
     <ol className="skills-code">
@@ -242,23 +210,22 @@ export function SkillsIDEWorkspace() {
         <section className="skills-snapshot">
           <h2>DEVELOPER SNAPSHOT　⌘</h2>
           <div>
-            <span className="skills-avatar">SP</span>
+            <span className="skills-avatar">{developerSnapshot.initials}</span>
             <p>
-              <b>Sambit Pradhan</b>
-              <small>Backend Engineer</small>
+              <b>{developerSnapshot.name}</b>
+              <small>{developerSnapshot.role}</small>
               <em>● Online</em>
             </p>
           </div>
           <ul>
-            <li>◉ Backend-first</li>
-            <li>◇ System Design</li>
-            <li>✦ AI Engineering</li>
-            <li>▣ Production Mindset</li>
+            {developerSnapshot.traits.map((trait) => (
+              <li key={trait}>{trait}</li>
+            ))}
           </ul>
           <footer>
             <b>Current Focus</b>
-            <span>Building Developer Operating System</span>
-            <small>● Open to Opportunities</small>
+            <span>{developerSnapshot.focus}</span>
+            <small>● {developerSnapshot.availability}</small>
           </footer>
         </section>
       </aside>
@@ -349,23 +316,7 @@ export function SkillsIDEWorkspace() {
             <header>$ tools.sh</header>
             <p>Installed packages (global)</p>
             <div className="skills-tools">
-              {[
-                "git　 2.44.0",
-                "figma　 latest",
-                "aws-cli　 2.15.0",
-                "docker　 24.0.6",
-                "jira　 latest",
-                "k9s　 latest",
-                "cursor　 latest",
-                "linux　 (arch)",
-                "htop　 latest",
-                "vscode　 latest",
-                "warp　 latest",
-                "jq　 latest",
-                "postman　 latest",
-                "github-cli　latest",
-                "ripgrep　latest",
-              ].map((tool) => (
+              {skillsTools.map((tool) => (
                 <span key={tool}>✓　{tool}</span>
               ))}
             </div>
@@ -382,15 +333,12 @@ export function SkillsIDEWorkspace() {
           <p>
             <b>developer@sambit:~/skills</b>$ echo $CURRENT_FOCUS
             <br />
-            Backend Architecture
-            <br />
-            AI Systems
-            <br />
-            Production APIs
-            <br />
-            Developer Tooling
-            <br />
-            System Design
+            {skillsTerminalFocus.map((focus) => (
+              <span key={focus}>
+                <br />
+                {focus}
+              </span>
+            ))}
             <br />
             <b>developer@sambit:~/skills</b>$ <i>▌</i>
           </p>
@@ -412,13 +360,7 @@ export function SkillsIDEWorkspace() {
         </section>
         <section>
           <header>$ current_focus --overview</header>
-          {[
-            ["Production Backend", 90],
-            ["Distributed Systems", 70],
-            ["AI Systems", 65],
-            ["Developer Experience", 80],
-            ["LLM Infrastructure", 55],
-          ].map(([label, value]) => (
+          {skillsCurrentFocus.map(([label, value]) => (
             <div className="skills-focus-row" key={label as string}>
               <span>{label}</span>
               <i>
@@ -431,17 +373,8 @@ export function SkillsIDEWorkspace() {
         <div className="skills-inspector-split">
           <section>
             <header>$ recently_used --top</header>
-            {[
-              "Node.js　　2h ago",
-              "FastAPI　　2h ago",
-              "Next.js　　1d ago",
-              "PostgreSQL　3h ago",
-              "Docker　　4h ago",
-              "LangChain　1d ago",
-              "GitHub Actions　2d ago",
-              "Redis　　3h ago",
-            ].map((item) => (
-              <p key={item}>◉　{item}</p>
+            {skillsRecentlyUsed.map(([name, time]) => (
+              <p key={name}>◉　{name}　{time}</p>
             ))}
           </section>
           <section>
