@@ -13352,3 +13352,30 @@ a.project-tabs-back {
 .repository-actions a[aria-disabled="true"] {
   cursor: default;
 }
+
+@media (max-width: 760px) {
+  .skills-ide-shell {
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .skills-ide-shell > .topbar,
+  .skills-ide-shell > .statusbar,
+  .skills-ide-shell .skills-desktop-only {
+    display: none !important;
+  }
+
+  .skills-ide-shell::before {
+    display: none;
+  }
+
+  .skills-ide-shell .skills-ide-main,
+  .skills-ide-shell .portfolio-content {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}

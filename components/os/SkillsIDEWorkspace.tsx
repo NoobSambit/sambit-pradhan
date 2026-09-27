@@ -15,6 +15,7 @@ import {
   skillsTerminalFocus,
   skillsTools,
 } from "@/data/skills";
+import { MobileSkillsWorkspace } from "@/components/os/mobile/skills/MobileSkillsWorkspace";
 
 type ActivityName =
   | "files"
@@ -155,8 +156,9 @@ export function SkillsIDEWorkspace() {
   };
 
   return (
+    <>
     <section
-      className="skills-ide-workspace"
+      className="skills-ide-workspace skills-desktop-only"
       aria-label="Skills developer workspace"
     >
       <nav className="skills-activity-bar" aria-label="Skills workspace tools">
@@ -397,5 +399,7 @@ export function SkillsIDEWorkspace() {
         </section>
       </aside>
     </section>
+    <MobileSkillsWorkspace />
+    </>
   );
 }

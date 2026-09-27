@@ -1,0 +1,293 @@
+"use client";
+
+import { useState } from "react";
+import { MobileGlobalNav } from "@/components/os/mobile/MobileGlobalNav";
+import { TerminalIcon } from "@/components/os/TerminalIcon";
+import {
+  certifications,
+  engineeringStackComments,
+  engineeringStackSourceRows,
+  skillExplorerFiles,
+  skillMatrix,
+  skillsTools,
+  skillsTerminalFocus,
+} from "@/data/skills";
+import styles from "./MobileSkills.module.css";
+
+type SkillsPanel = "explorer" | "inspector" | null;
+
+function fileType(file: string) {
+  return skillExplorerFiles.find(([, name]) => name === file)?.[0] ?? "{}";
+}
+
+function ConfidenceMeter({ value }: { value: number }) {
+  return (
+    <span aria-label={`${value} out of 10 confidence`} className={styles.rating}>
+      {Array.from({ length: 10 }, (_, index) => (
+        <i aria-hidden="true" className={index < value ? styles.filled : ""} key={index} />
+      ))}
+    </span>
+  );
+}
+
+function EngineeringSource() {
+  const rows = [
+    <>
+      <span className={styles.keyword}>export const</span>{" "}
+      <b>EngineeringStack</b> = {"{"}
+    </>,
+    ...engineeringStackSourceRows.map(([property, values]) => (
+      <>
+        　<span className={styles.property}>{property}</span>: [
+        {values.map((value, index) => (
+          <span key={value}>
+            <em>'{value}'</em>{index < values.length - 1 ? ", " : ""}
+          </span>
+        ))}
+        ],
+      </>
+    )),
+    <>{"}"} <span className={styles.keyword}>as const</span>;</>,
+    <></>,
+    ...engineeringStackComments.map((comment) => (
+      <span className={styles.comment}>{comment}</span>
+    )),
+  ];
+
+  return (
+    <ol aria-label="EngineeringStack TypeScript source" className={styles.code}>
+      {rows.map((row, index) => (
+        <li key={index}>{row}</li>
+      ))}
+    </ol>
+  );
+}
+
+function Matrix() {
+  return (
+    <section aria-label="Skills matrix" className={styles.matrix}>
+      <header>$ skills --matrix</header>
+      <div aria-hidden="true" className={`${styles.matrixLine} ${styles.matrixHead}`}>
+        <span>Technology</span>
+        <span>Experience</span>
+        <span>Confidence</span>
+        <span>Production</span>
+      </div>
+      <div className={styles.matrixRows}>
+        {skillMatrix.map(([name, experience, confidence, usage, level, lastUsed]) => (
+          <div className={styles.matrixRow} key={name}>
+            <div className={`${styles.matrixLine} ${styles.matrixMain}`}>
+              <span className={styles.technology}><i aria-hidden="true">●</i>{name}</span>
+              <span className={styles.experience}>{experience}</span>
+              <ConfidenceMeter value={confidence} />
+              <span className={usage === "Production Ready" ? styles.production : styles.growth}>
+                <i aria-hidden="true">●</i>{usage}
+              </span>
+            </div>
+            <div className={styles.matrixMeta}>
+              <span>Level · {level}</span>
+              <span>Last used · {lastUsed}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function EvidenceLog() {
+  return (
+    <section aria-label="Certifications log" className={styles.evidence}>
+      <article className={styles.certifications}>
+        <header>$ certifications.log</header>
+        <div className={`${styles.certLine} ${styles.certHead}`}>
+          <span>Date</span>
+          <span>Source</span>
+          <span>Certification</span>
+          <span>Status</span>
+        </div>
+        {certifications.map(([date, source, certification]) => (
+          <div className={styles.certLine} key={certification}>
+            <span>{date}</span>
+            <span>{source}</span>
+            <span>{certification}</span>
+            <b>VERIFIED</b>
+          </div>
+        ))}
+      </article>
+      <article className={styles.tools}>
+        <header>$ tools.sh</header>
+        <p>Installed packages (global)</p>
+        <ul>
+          {skillsTools.map((tool) => (
+            <li key={tool}>• {tool}</li>
+          ))}
+        </ul>
+      </article>
+    </section>
+  );
+}
+
+function SkillsTerminal({
+  expanded,
+  onToggle,
+}: {
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  if (!expanded) {
+    return (
+      <section className={styles.terminalDock}>
+        <button
+          aria-expanded={false}
+          aria-label="Expand terminal"
+          className={styles.terminalCollapsed}
+          onClick={onToggle}
+          type="button"
+        >
+          <TerminalIcon name="terminal" />
+          <b>TERMINAL</b>
+          <span aria-hidden="true">⌃</span>
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <section className={`${styles.terminalDock} ${styles.terminalExpanded}`}>
+      <header className={styles.terminalHeader}>
+        <nav aria-label="Terminal views" className={styles.terminalTabs}>
+          <b>TERMINAL</b>
+          <span>OUTPUT</span>
+          <span>PROBLEMS <small>0</small></span>
+          <span>DEBUG CONSOLE</span>
+        </nav>
+        <div className={styles.terminalTools}>
+          <span className={styles.shellPill}>zsh</span>
+          <button aria-label="New terminal unavailable" disabled type="button">＋</button>
+          <button aria-label="Split terminal unavailable" disabled type="button">◫</button>
+          <button aria-expanded={true} aria-label="Collapse terminal" onClick={onToggle} type="button">⌄</button>
+        </div>
+      </header>
+      <div className={styles.terminalOutput}>
+        <p>
+          <b>developer@sambit:~/skills$</b> echo $CURRENT_FOCUS
+          {skillsTerminalFocus.map((focus) => <span key={focus}>{focus}</span>)}
+          <b>developer@sambit:~/skills$</b> <i aria-hidden="true" />
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function MobileSkillsWorkspace() {
+  const [activeFile, setActiveFile] = useState("engineering_stack.ts");
+  const [openFiles, setOpenFiles] = useState(["engineering_stack.ts"]);
+  const [panel, setPanel] = useState<SkillsPanel>(null);
+  const [terminalExpanded, setTerminalExpanded] = useState(false);
+
+  const selectFile = (file: string) => {
+    setActiveFile(file);
+    setOpenFiles((current) => current.includes(file) ? current : [...current, file]);
+    setPanel(null);
+  };
+
+  const togglePanel = (nextPanel: Exclude<SkillsPanel, null>) => {
+    setPanel((current) => current === nextPanel ? null : nextPanel);
+  };
+
+  return (
+    <div className={styles.root}>
+      <header className={styles.topbar}>
+        <a aria-label="Sambit OS home" className={styles.brand} href="/">
+          <span className={styles.brandMark}>SP_</span>
+          <strong>Sambit OS</strong>
+        </a>
+        <span className={styles.path}>~/skills</span>
+        <button aria-label="Search this workspace" className={styles.search} type="button">
+          <TerminalIcon name="search" />
+        </button>
+        <span className={styles.online}><i aria-hidden="true" />ONLINE</span>
+      </header>
+
+      <div className={styles.workspaceBar}>
+        <button
+          aria-expanded={panel === "explorer"}
+          aria-label="Toggle Explorer"
+          className={`${styles.paneButton} ${panel === "explorer" ? styles.paneActive : ""}`}
+          onClick={() => togglePanel("explorer")}
+          type="button"
+        >
+          <TerminalIcon name="folder" />
+          <span>FILES</span>
+        </button>
+        <div aria-live="polite" className={styles.filePath}>
+          <span>skills /</span><b>{activeFile}</b>
+        </div>
+        <button
+          aria-expanded={panel === "inspector"}
+          aria-label="Toggle Skills Inspector"
+          className={`${styles.paneButton} ${styles.inspectButton} ${panel === "inspector" ? styles.paneActive : ""}`}
+          onClick={() => togglePanel("inspector")}
+          type="button"
+        >
+          <span aria-hidden="true">◫</span><span>INSPECT</span><span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <main className={styles.document}>
+        <nav aria-label="Open skill documents" className={styles.tabs}>
+          <div className={styles.tabScroll}>
+            {openFiles.map((file) => (
+              <button
+                aria-current={activeFile === file ? "page" : undefined}
+                className={`${styles.tab} ${activeFile === file ? styles.activeTab : ""}`}
+                key={file}
+                onClick={() => selectFile(file)}
+                type="button"
+              >
+                <i>{fileType(file)}</i><span>{file}</span>
+                <b aria-label={file === "engineering_stack.ts" ? "Modified" : undefined}>
+                  {file === "engineering_stack.ts" ? "●" : "×"}
+                </b>
+              </button>
+            ))}
+          </div>
+          <button aria-label="New editor tab unavailable" className={styles.newTab} disabled type="button">＋</button>
+        </nav>
+
+        <section aria-label={`${activeFile} editor`} className={styles.editor}>
+          {activeFile === "engineering_stack.ts" ? (
+            <EngineeringSource />
+          ) : (
+            <div className={styles.pendingFile}>
+              <span aria-hidden="true">⌘</span>
+              <b>{activeFile}</b>
+              <p>Detailed skill notes are being prepared in this workspace.</p>
+              <small>Coming soon</small>
+            </div>
+          )}
+        </section>
+
+        <Matrix />
+        <EvidenceLog />
+      </main>
+
+      <SkillsTerminal expanded={terminalExpanded} onToggle={() => setTerminalExpanded((value) => !value)} />
+      <MobileGlobalNav />
+
+      {panel === "explorer" ? (
+        <div aria-label="Explorer drawer" className={styles.drawerPlaceholder}>
+          <button onClick={() => setPanel(null)} type="button">Close Explorer</button>
+          <p>PORTFOLIO / skills</p>
+        </div>
+      ) : null}
+      {panel === "inspector" ? (
+        <div aria-label="Skills Inspector drawer" className={styles.drawerPlaceholder}>
+          <button onClick={() => setPanel(null)} type="button">Close Skills Inspector</button>
+          <p>$ stack --summary</p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
