@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MobileGlobalNav } from "@/components/os/mobile/MobileGlobalNav";
 import { TerminalIcon } from "@/components/os/TerminalIcon";
 import {
   certifications,
+  developerSnapshot,
   engineeringStackComments,
   engineeringStackSourceRows,
   skillExplorerFiles,
@@ -180,6 +181,80 @@ function SkillsTerminal({
   );
 }
 
+function ExplorerDrawer({
+  activeFile,
+  onClose,
+  onSelectFile,
+}: {
+  activeFile: string;
+  onClose: () => void;
+  onSelectFile: (file: string) => void;
+}) {
+  return (
+    <>
+      <button
+        aria-label="Close Explorer"
+        className={styles.drawerBackdrop}
+        onClick={onClose}
+        type="button"
+      />
+      <aside
+        aria-label="Explorer"
+        aria-modal="true"
+        className={`${styles.drawer} ${styles.leftDrawer}`}
+        role="dialog"
+      >
+        <header className={styles.drawerHeader}>
+          <b>EXPLORER</b>
+          <div>
+            <button aria-label="New file unavailable" disabled type="button">＋</button>
+            <button aria-label="More Explorer actions unavailable" disabled type="button">•••</button>
+            <button aria-label="Close Explorer" onClick={onClose} type="button">×</button>
+          </div>
+        </header>
+        <div className={styles.drawerScroll}>
+          <div className={styles.fileTree}>
+            <div className={styles.treeFolder}><span>⌄</span><TerminalIcon name="folder" />PORTFOLIO/</div>
+            <div className={`${styles.treeFolder} ${styles.nestedFolder}`}><span>⌄</span><TerminalIcon name="folder" />skills</div>
+            {skillExplorerFiles.map(([type, file, status]) => (
+              <button
+                aria-current={activeFile === file ? "page" : undefined}
+                className={`${styles.fileRow} ${activeFile === file ? styles.selectedFile : ""}`}
+                key={file}
+                onClick={() => onSelectFile(file)}
+                type="button"
+              >
+                <i>{type}</i>
+                <span>{file}</span>
+                <b className={status === "M" ? styles.modified : styles.fileStatus}>{status}</b>
+              </button>
+            ))}
+          </div>
+          <section className={styles.snapshot}>
+            <h2>DEVELOPER SNAPSHOT　⌘</h2>
+            <div className={styles.snapshotIdentity}>
+              <span className={styles.avatar}>{developerSnapshot.initials}</span>
+              <p>
+                <b>{developerSnapshot.name}</b>
+                <span>{developerSnapshot.role}</span>
+                <em>● Online</em>
+              </p>
+            </div>
+            <ul>
+              {developerSnapshot.traits.map((trait) => <li key={trait}>{trait}</li>)}
+            </ul>
+            <footer>
+              <b>Current Focus</b>
+              <span>{developerSnapshot.focus}</span>
+              <small>● {developerSnapshot.availability}</small>
+            </footer>
+          </section>
+        </div>
+      </aside>
+    </>
+  );
+}
+
 export function MobileSkillsWorkspace() {
   const [activeFile, setActiveFile] = useState("engineering_stack.ts");
   const [openFiles, setOpenFiles] = useState(["engineering_stack.ts"]);
@@ -195,6 +270,15 @@ export function MobileSkillsWorkspace() {
   const togglePanel = (nextPanel: Exclude<SkillsPanel, null>) => {
     setPanel((current) => current === nextPanel ? null : nextPanel);
   };
+
+  useEffect(() => {
+    if (panel === null) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPanel(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [panel]);
 
   return (
     <div className={styles.root}>
@@ -277,10 +361,7 @@ export function MobileSkillsWorkspace() {
       <MobileGlobalNav />
 
       {panel === "explorer" ? (
-        <div aria-label="Explorer drawer" className={styles.drawerPlaceholder}>
-          <button onClick={() => setPanel(null)} type="button">Close Explorer</button>
-          <p>PORTFOLIO / skills</p>
-        </div>
+        <ExplorerDrawer activeFile={activeFile} onClose={() => setPanel(null)} onSelectFile={selectFile} />
       ) : null}
       {panel === "inspector" ? (
         <div aria-label="Skills Inspector drawer" className={styles.drawerPlaceholder}>

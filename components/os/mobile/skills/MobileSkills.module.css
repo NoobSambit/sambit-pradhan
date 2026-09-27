@@ -708,16 +708,240 @@
   background: #eef4f5;
 }
 
-.drawerPlaceholder {
+.drawerBackdrop {
+  position: absolute;
+  z-index: 40;
+  inset: calc(env(safe-area-inset-top) + 85px) 0
+    calc(58px + env(safe-area-inset-bottom) + 57px);
+  border: 0;
+  background: rgba(0, 4, 8, 0.58);
+  cursor: pointer;
+}
+
+.drawer {
   position: absolute;
   z-index: 45;
   top: calc(env(safe-area-inset-top) + 85px);
   bottom: calc(58px + env(safe-area-inset-bottom) + 57px);
-  left: 0;
-  width: min(60vw, 390px);
+  display: grid;
+  width: min(410px, max(258px, 60vw));
+  max-width: calc(100vw - 44px);
+  grid-template-rows: 40px minmax(0, 1fr);
   border: 1px solid var(--cyan);
   background: #041219;
-  padding: 12px;
+}
+
+.leftDrawer {
+  left: 9px;
+}
+
+.drawerHeader {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--line-soft);
+  color: #ecf2f4;
+  font-size: 11px;
+}
+
+.drawerHeader > div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.drawerHeader button {
+  display: grid;
+  width: 31px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #d7e0e4;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.drawerHeader button:disabled {
+  opacity: 0.72;
+}
+
+.drawerScroll {
+  min-height: 0;
+  overflow: auto;
+  scrollbar-color: #315460 transparent;
+  scrollbar-width: thin;
+}
+
+.fileTree {
+  padding: 10px 0 13px;
+}
+
+.treeFolder {
+  display: flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: #d6e0e3;
+  font-size: 11px;
+}
+
+.treeFolder > span {
+  width: 12px;
+  color: #e1eaec;
+  text-align: center;
+}
+
+.treeFolder svg {
+  width: 16px;
+  height: 16px;
+  color: #d2e0e7;
+}
+
+.nestedFolder {
+  padding-left: 24px;
+}
+
+.fileRow {
+  display: grid;
+  width: 100%;
+  min-height: 27px;
+  grid-template-columns: 27px minmax(0, 1fr) 17px;
+  align-items: center;
+  gap: 3px;
+  padding: 0 11px 0 38px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: #d0dbe0;
+  font: inherit;
+  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fileRow > i {
+  color: #21d9ec;
+  font-size: 9px;
+  font-style: normal;
+}
+
+.fileRow > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileRow > b {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.fileRow > .modified {
+  color: var(--amber);
+}
+
+.selectedFile {
+  border-left-color: var(--cyan);
+  background: rgba(8, 128, 148, 0.19);
+  color: #edf5f6;
+}
+
+.snapshot {
+  margin: 0 10px 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.snapshot h2 {
+  margin: 0 0 12px;
+  color: #d0dade;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.snapshotIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--cyan);
+  border-radius: 50%;
+  color: var(--cyan);
+  font-size: 15px;
+}
+
+.snapshotIdentity p {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+}
+
+.snapshotIdentity p b {
+  color: #edf3f4;
+  font-size: 11px;
+}
+
+.snapshotIdentity p span {
+  color: #b7c6d2;
+  font-size: 10px;
+}
+
+.snapshotIdentity p em {
+  width: max-content;
+  padding: 1px 5px;
+  border: 1px solid #37824a;
+  border-radius: 3px;
+  color: var(--green);
+  font-size: 9px;
+  font-style: normal;
+}
+
+.snapshot ul {
+  display: grid;
+  gap: 6px;
+  margin: 13px 0;
+  padding: 0 0 0 4px;
+  color: #bccbd2;
+  font-size: 10px;
+  list-style: none;
+}
+
+.snapshot footer {
+  display: grid;
+  gap: 5px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.snapshot footer b {
+  color: #e2e9ec;
+  font-size: 10px;
+}
+
+.snapshot footer span {
+  color: var(--cyan);
+  font-size: 10px;
+}
+
+.snapshot footer small {
+  color: #c2ced4;
+  font-size: 9px;
 }
 
 @media (max-width: 360px) {
