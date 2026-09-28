@@ -825,6 +825,7 @@
 
 .inspectorScroll {
   display: grid;
+  grid-auto-rows: max-content;
   min-height: 0;
   align-content: start;
   gap: 8px;
