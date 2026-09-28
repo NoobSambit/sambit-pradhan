@@ -27,7 +27,7 @@
   font-family:
     var(--font-jetbrains-mono), var(--font-roboto-mono), ui-monospace,
     SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   letter-spacing: -0.025em;
 }
@@ -66,12 +66,12 @@
   border: 1px solid var(--cyan);
   border-radius: 4px;
   color: var(--cyan);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .brand strong {
   color: #f1f6f7;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -83,7 +83,7 @@
   margin-left: 3px;
   padding-left: 10px;
   color: #b5c9da;
-  font-size: 11px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -110,7 +110,7 @@
   align-items: center;
   gap: 7px;
   color: var(--green);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -155,7 +155,7 @@
 
 .paneButton > span {
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .paneActive {
@@ -176,7 +176,7 @@
   overflow: hidden;
   padding: 0 9px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 
@@ -197,7 +197,7 @@
   border-right: 0;
   border-left: 1px solid var(--line-soft);
   color: #bbcad5;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .inspectButton > span:first-child {
@@ -255,13 +255,13 @@
   background: #090d18;
   color: #c9d2dc;
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
   cursor: pointer;
 }
 
 .tab i {
   color: #a989f4;
-  font-size: 9px;
+  font-size: 10px;
   font-style: normal;
 }
 
@@ -310,8 +310,8 @@
   margin: 0;
   padding: 7px 8px 8px 37px;
   color: #c7d9e4;
-  font-size: 10px;
-  line-height: 1.56;
+  font-size: 12px;
+  line-height: 1.5;
   list-style: none;
   counter-reset: line;
 }
@@ -319,7 +319,7 @@
 .code li {
   position: relative;
   min-width: 0;
-  min-height: 1.56em;
+  min-height: 1.5em;
   counter-increment: line;
   padding-left: 7px;
   overflow-wrap: anywhere;
@@ -386,7 +386,7 @@
 .pendingFile p {
   margin: 0;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .pendingFile small {
@@ -394,7 +394,7 @@
   border: 1px solid #3b5f6c;
   border-radius: 3px;
   color: #7ed2e3;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .matrix,
@@ -429,10 +429,10 @@
 }
 
 .matrixHead {
-  min-height: 22px;
+  min-height: 25px;
   border-bottom: 1px solid var(--line-soft);
   color: #afc0cc;
-  font-size: 8px;
+  font-size: 9.5px;
 }
 
 .matrixRow {
@@ -444,9 +444,9 @@
 }
 
 .matrixMain {
-  min-height: 22px;
+  min-height: 25px;
   color: #d0dbe0;
-  font-size: 8px;
+  font-size: 10px;
 }
 
 .technology,
@@ -464,7 +464,7 @@
 .technology i {
   flex: 0 0 auto;
   color: var(--cyan);
-  font-size: 8px;
+  font-size: 9px;
   font-style: normal;
 }
 
@@ -493,27 +493,29 @@
 
 .production {
   color: var(--green);
+  font-size: 9.5px;
 }
 
 .growth {
   color: #68c5de;
+  font-size: 9.5px;
 }
 
 .production i,
 .growth i {
   flex: 0 0 auto;
-  font-size: 8px;
+  font-size: 9px;
   font-style: normal;
 }
 
 .matrixMeta {
   display: flex;
-  min-height: 13px;
+  min-height: 16px;
   align-items: center;
   gap: 12px;
   padding: 0 8px 2px 14px;
   color: #8fa4b0;
-  font-size: 7.5px;
+  font-size: 9px;
 }
 
 .evidence {
@@ -523,13 +525,13 @@
 .certLine {
   display: grid;
   min-height: 22px;
-  grid-template-columns: 72px 50px minmax(0, 1fr) 47px;
+  grid-template-columns: 74px 58px minmax(0, 1fr) 56px;
   align-items: center;
   gap: 3px;
   padding: 0 8px;
   border-bottom: 1px solid rgba(68, 104, 119, 0.24);
   color: #c4d1d8;
-  font-size: 7.5px;
+  font-size: 9px;
 }
 
 .certHead {
@@ -548,14 +550,14 @@
 
 .certLine b {
   color: var(--green);
-  font-size: 7px;
+  font-size: 8px;
   font-weight: 500;
 }
 
 .tools > p {
   margin: 7px 9px 4px;
   color: #aabac2;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .tools ul {
@@ -565,7 +567,7 @@
   margin: 0;
   padding: 0 9px 9px;
   color: #c1cdd2;
-  font-size: 8px;
+  font-size: 9.5px;
   list-style: none;
 }
 
@@ -599,7 +601,7 @@
   background: transparent;
   color: var(--cyan);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   text-align: left;
   cursor: pointer;
 }
@@ -641,7 +643,7 @@
   gap: 9px;
   overflow-x: auto;
   color: #9eb0bd;
-  font-size: 8px;
+  font-size: 9px;
   white-space: nowrap;
   scrollbar-width: none;
 }
@@ -696,7 +698,7 @@
   border: 1px solid #337f8a;
   border-radius: 9px;
   color: #cce2e7;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .terminalOutput {
@@ -709,7 +711,7 @@
   gap: 1px;
   margin: 0;
   color: #d1dce1;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.35;
 }
 
@@ -845,7 +847,7 @@
   padding: 5px 8px 3px;
   border-bottom: 1px solid var(--line-soft);
   color: #d2dee3;
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .summaryRows {
@@ -854,15 +856,15 @@
 
 .summaryRow {
   display: grid;
-  min-height: 22px;
-  grid-template-columns: minmax(0, 1fr) 15px minmax(36px, 0.7fr) minmax(
-      69px,
+  min-height: 24px;
+  grid-template-columns: minmax(0, 1fr) 16px minmax(32px, 0.7fr) minmax(
+      76px,
       0.9fr
     );
   align-items: center;
   gap: 5px;
   color: #c8d5dc;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .summaryRow > span:first-child,
@@ -879,13 +881,13 @@
 .summaryRow > span:first-child i {
   flex: 0 0 auto;
   color: var(--cyan);
-  font-size: 8px;
+  font-size: 9px;
   font-style: normal;
 }
 
 .summaryRow b {
   color: #e1e8eb;
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 500;
 }
 
@@ -903,13 +905,13 @@
 
 .summaryRow em {
   color: var(--green);
-  font-size: 8px;
+  font-size: 8.5px;
   font-style: normal;
 }
 
 .summaryRow em i {
   flex: 0 0 auto;
-  font-size: 8px;
+  font-size: 9px;
   font-style: normal;
 }
 
@@ -923,12 +925,12 @@
 
 .focusRow {
   display: grid;
-  min-height: 23px;
+  min-height: 25px;
   grid-template-columns: minmax(0, 1fr) minmax(46px, 0.8fr) 27px;
   align-items: center;
   gap: 6px;
   color: #c7d3d9;
-  font-size: 8px;
+  font-size: 9px;
 }
 
 .focusRow > span {
@@ -952,7 +954,7 @@
 
 .focusRow em {
   color: #d5e0e5;
-  font-size: 8px;
+  font-size: 9px;
   font-style: normal;
   text-align: right;
 }
@@ -971,18 +973,18 @@
 .recentRows p {
   display: grid;
   min-width: 0;
-  min-height: 20px;
+  min-height: 22px;
   grid-template-columns: 8px minmax(0, 1fr) auto;
   align-items: center;
   gap: 3px;
   margin: 0;
   color: #c5d2d8;
-  font-size: 7.5px;
+  font-size: 9px;
 }
 
 .recentRows p > i {
   color: var(--cyan);
-  font-size: 7px;
+  font-size: 8px;
   font-style: normal;
 }
 
@@ -1014,7 +1016,7 @@
   border: 1px solid #285363;
   border-radius: 3px;
   color: #d0dce1;
-  font-size: 7.5px;
+  font-size: 9px;
   line-height: 1.4;
 }
 
@@ -1029,7 +1031,7 @@
 .actions button {
   display: flex;
   min-width: 0;
-  min-height: 26px;
+  min-height: 29px;
   align-items: center;
   gap: 6px;
   overflow: hidden;
@@ -1039,7 +1041,7 @@
   background: transparent;
   color: #d0dce1;
   font: inherit;
-  font-size: 8px;
+  font-size: 9px;
   text-align: left;
   text-decoration: none;
   text-overflow: ellipsis;
@@ -1103,7 +1105,7 @@
 .fileRow {
   display: grid;
   width: 100%;
-  min-height: 27px;
+  min-height: 29px;
   grid-template-columns: 27px minmax(0, 1fr) 17px;
   align-items: center;
   gap: 3px;
@@ -1113,14 +1115,14 @@
   background: transparent;
   color: #d0dbe0;
   font: inherit;
-  font-size: 10px;
+  font-size: 11px;
   text-align: left;
   cursor: pointer;
 }
 
 .fileRow > i {
   color: #21d9ec;
-  font-size: 9px;
+  font-size: 10px;
   font-style: normal;
 }
 
@@ -1133,7 +1135,7 @@
 
 .fileRow > b {
   color: var(--green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
   text-align: center;
 }
@@ -1157,7 +1159,7 @@
 .snapshot h2 {
   margin: 0 0 12px;
   color: #d0dade;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
 }
 
@@ -1188,12 +1190,12 @@
 
 .snapshotIdentity p b {
   color: #edf3f4;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .snapshotIdentity p span {
   color: #b7c6d2;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .snapshotIdentity p em {
@@ -1202,7 +1204,7 @@
   border: 1px solid #37824a;
   border-radius: 3px;
   color: var(--green);
-  font-size: 9px;
+  font-size: 10px;
   font-style: normal;
 }
 
@@ -1212,7 +1214,7 @@
   margin: 13px 0;
   padding: 0 0 0 4px;
   color: #bccbd2;
-  font-size: 10px;
+  font-size: 11px;
   list-style: none;
 }
 
@@ -1225,17 +1227,26 @@
 
 .snapshot footer b {
   color: #e2e9ec;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .snapshot footer span {
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .snapshot footer small {
   color: #c2ced4;
-  font-size: 9px;
+  font-size: 10px;
+}
+
+.root :global(nav[aria-label="Mobile portfolio navigation"] svg) {
+  width: 19px;
+  height: 19px;
+}
+
+.root :global(nav[aria-label="Mobile portfolio navigation"] span) {
+  font-size: 11px;
 }
 
 @media (max-width: 360px) {
@@ -1252,36 +1263,18 @@
   .filePath {
     gap: 3px;
     padding: 0 5px;
-    font-size: 9px;
-  }
-
-  .matrixLine {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.78fr) minmax(
-        0,
-        0.9fr
-      ) minmax(0, 1.2fr);
-    column-gap: 2px;
-    padding-right: 5px;
-    padding-left: 5px;
-  }
-
-  .rating {
-    gap: 0;
-  }
-
-  .rating i {
-    width: 4px;
-  }
-
-  .matrixMeta {
-    gap: 7px;
+    font-size: 10px;
   }
 
   .certLine {
-    grid-template-columns: 67px 43px minmax(0, 1fr) 43px;
+    grid-template-columns: 68px 52px minmax(0, 1fr) 49px;
     gap: 2px;
     padding: 0 5px;
-    font-size: 7px;
+    font-size: 8px;
+  }
+
+  .certLine b {
+    font-size: 8px;
   }
 
   .tools ul {
@@ -1297,19 +1290,65 @@
   .inspectorSplit {
     grid-template-columns: minmax(0, 1fr);
   }
-}
 
-@media (max-width: 340px) {
   .matrixLine {
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.72fr) minmax(
-        0,
-        0.88fr
-      ) minmax(0, 1.25fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    column-gap: 8px;
+    row-gap: 2px;
+    padding-right: 7px;
+    padding-left: 7px;
   }
 
-  .matrixHead,
+  .matrixHead {
+    min-height: 42px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    font-size: 9px;
+  }
+
   .matrixMain {
-    font-size: 7px;
+    min-height: 47px;
+    align-content: center;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    font-size: 10px;
+  }
+
+  .matrixMain .rating {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .matrixMain > :last-child {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .technology,
+  .production,
+  .growth {
+    gap: 6px;
+  }
+
+  .technology i,
+  .production i,
+  .growth i {
+    font-size: 9px;
+  }
+
+  .rating {
+    gap: 1px;
+  }
+
+  .rating i {
+    width: 5px;
+  }
+
+  .matrixMeta {
+    min-height: 17px;
+    gap: 10px;
+    padding-left: 12px;
+    font-size: 8.5px;
   }
 }
 
