@@ -61,6 +61,7 @@ export function siteRobots(): Metadata["robots"] {
 type PageMetadataInput = {
   title: string;
   description: string;
+  image?: typeof DEFAULT_OG_IMAGE;
   /** Canonical site path, e.g. "/about" or "/projects/armyverse". */
   path: string;
 };
@@ -73,6 +74,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
+  image = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
   const url = absoluteUrl(path);
   return {
@@ -88,13 +90,13 @@ export function buildPageMetadata({
       url,
       siteName: SITE_NAME,
       type: "website",
-      images: [DEFAULT_OG_IMAGE],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [DEFAULT_OG_IMAGE.url],
+      images: [image.url],
     },
   };
 }

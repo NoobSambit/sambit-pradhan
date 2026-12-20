@@ -1,0 +1,84 @@
+.seal {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :global(html:not(:has(:target))) .seal:not([hidden]),
+  :global(#top[data-intro]) .seal:not([hidden]) {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--bg);
+    animation: dissolve 0.28s 1s both;
+  }
+  :global(#top[data-intro]) .seal:not([hidden]) {
+    animation-delay: 0.56s;
+  }
+  .seal span {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    padding-bottom: 9px;
+    border-radius: 18px;
+    background: var(--text);
+    color: var(--bg);
+    font: 800 54px/1 var(--body);
+    letter-spacing: -0.085em;
+    animation: stamp 0.82s cubic-bezier(0.22, 0.72, 0.26, 1) both;
+  }
+  :global(#top[data-intro]) [data-profile] > div {
+    animation: focus 0.68s 1.83s both;
+  }
+}
+.draft {
+  position: absolute;
+  top: -27px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 34px);
+  z-index: 2;
+}
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@keyframes dissolve {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.85);
+    filter: blur(4px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1);
+    filter: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.94);
+  }
+}
+@keyframes focus {
+  from {
+    filter: blur(4px);
+    opacity: 0.5;
+  }
+  to {
+    filter: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+}

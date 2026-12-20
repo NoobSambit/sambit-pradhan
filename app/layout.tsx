@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Roboto_Mono } from "next/font/google";
-import "./globals.css";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_OG_IMAGE,
@@ -23,6 +22,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 const robotoMono = Roboto_Mono({
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-roboto-mono",
