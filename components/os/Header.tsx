@@ -84,7 +84,7 @@ export function Header({
         <strong>Sambit OS</strong>
       </div>
       <nav className="primary-nav" aria-label="Portfolio sections">
-        <a className={mode === "home" ? "active" : ""} href="/">
+        <a className={mode === "home" ? "active" : ""} href="/os">
           Overview
         </a>
         <a
@@ -99,7 +99,7 @@ export function Header({
         <a className={mode === "skills" ? "active" : ""} href="/skills">
           Skills
         </a>
-        <a aria-disabled="true">Experience</a>
+        <a href="/">Minimal ↗</a>
         <a aria-disabled="true">Terminal</a>
         <a aria-disabled="true">Logs</a>
       </nav>

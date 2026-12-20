@@ -13,7 +13,7 @@ import {
  * lastModified rather than inventing timestamps.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["/", "/about", "/projects", "/skills"].map(
+  const staticRoutes = ["/", "/os", "/about", "/projects", "/skills"].map(
     (path) => ({ url: absoluteUrl(path) }),
   );
 

@@ -1921,7 +1921,7 @@
   left: 0;
   display: grid;
   min-height: calc(58px + env(safe-area-inset-bottom));
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 0 5px env(safe-area-inset-bottom);
   border-top: 1px solid rgba(100, 139, 155, 0.62);
   background: #061016;

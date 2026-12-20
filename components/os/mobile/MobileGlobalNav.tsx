@@ -5,10 +5,11 @@ import { TerminalIcon, type TerminalIconName } from "@/components/os/TerminalIco
 import styles from "./MobileHome.module.css";
 
 const NAV_ITEMS: Array<{ icon: TerminalIconName; label: string; href: string }> = [
-  { icon: "terminal", label: "Home", href: "/" },
+  { icon: "terminal", label: "Home", href: "/os" },
   { icon: "folder", label: "Projects", href: "/projects" },
   { icon: "user", label: "About", href: "/about" },
   { icon: "boxes", label: "Skills", href: "/skills" },
+  { icon: "layers", label: "Minimal", href: "/" },
 ];
 
 function isActive(pathname: string | null, href: string) {

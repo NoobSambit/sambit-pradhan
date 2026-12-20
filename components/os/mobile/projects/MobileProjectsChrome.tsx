@@ -19,7 +19,7 @@ export function MobileProjectsHeader({
 }) {
   return (
     <header className={styles.topbar}>
-      <a aria-label="Sambit OS home" className={styles.brand} href="/">
+      <a aria-label="Sambit OS home" className={styles.brand} href="/os">
         <span aria-hidden="true" className={styles.brandMark}>
           SP_
         </span>
