@@ -194,12 +194,8 @@ export function Opening() {
       };
       frame = requestAnimationFrame(tick);
     };
-    if (
-      !location.hash &&
-      !scrollY &&
-      !document.referrer.startsWith(location.origin + "/")
-    )
-      play();
+    const atHome = !location.hash || location.hash === "#top";
+    if (atHome && !scrollY) play();
     else stop();
     document.addEventListener("replay-intro", play);
     return () => {

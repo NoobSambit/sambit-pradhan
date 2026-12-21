@@ -441,12 +441,10 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  cursor: crosshair !important;
   background: #0a0a0a;
 }
 .cover img,
-.cover canvas,
-.wind {
+.cover video {
   display: block;
   width: 100%;
   height: 100%;
@@ -454,8 +452,14 @@
   inset: 0;
   object-fit: cover;
 }
-.cover img {
-  filter: grayscale(1);
+@media (hover: hover) and (pointer: fine) {
+  .cover :is(img, video) {
+    filter: grayscale(1);
+    transition: filter 0.45s;
+  }
+  .hero:is(:hover, :focus-within) .cover :is(img, video) {
+    filter: grayscale(0);
+  }
 }
 .cover::after {
   content: "";
@@ -468,65 +472,6 @@
     #0a0a0afb
   );
   pointer-events: none;
-}
-.cover canvas {
-  opacity: 0;
-  mask-image: radial-gradient(
-    circle 134px at var(--x, -200px) var(--y, 0px),
-    black 38%,
-    transparent
-  );
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  .cover:hover canvas {
-    opacity: 0.96;
-  }
-}
-.cover[aria-pressed="true"] canvas {
-  opacity: 1;
-  mask-image: none;
-}
-.cover:focus-visible {
-  outline-offset: -3px;
-  outline-color: white;
-}
-.wind {
-  overflow: hidden;
-  pointer-events: none;
-}
-.wind i {
-  position: absolute;
-  background: white;
-  width: 2px;
-  height: 2px;
-  opacity: 0;
-  animation: gust 8s linear infinite;
-}
-.wind i:nth-child(3n) {
-  background: #111;
-  width: 5px;
-  border-radius: 100% 0;
-}
-@keyframes gust {
-  0% {
-    opacity: 0;
-    transform: translate(-70px, -4px);
-  }
-  20% {
-    opacity: 0.9;
-  }
-  40% {
-    transform: translate(-20px, 16px) rotate(220deg);
-  }
-  75% {
-    opacity: 0.65;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(78px, 40px) rotate(450deg);
-  }
 }
 .status {
   position: absolute;
@@ -647,11 +592,11 @@
   padding: 16px;
   border-top: 1px solid var(--line);
   font-size: 14px;
-  line-height: 28px;
-  color: var(--muted);
+  line-height: 22px;
+  color: var(--secondary);
 }
 .lead p + p {
-  margin-top: 12px;
+  margin-top: 8px;
 }
 .lead strong,
 .lead p a,
@@ -704,6 +649,34 @@
 }
 .shortcuts svg {
   font-size: 16px;
+}
+.shortcuts .tools {
+  margin-left: auto;
+  padding-inline: 6px;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 12px;
+}
+.tools svg:not(:first-child) {
+  margin-left: 8px;
+}
+@media (max-width: 680px) {
+  .lead .context,
+  .tools span {
+    display: none;
+  }
+  .shortcuts .tools {
+    gap: 9px;
+    padding: 0;
+  }
+  .tools svg:not(:first-child) {
+    margin-left: 0;
+  }
+}
+@media (max-width: 359px) {
+  .shortcuts .tools {
+    display: none;
+  }
 }
 .shortcuts a:hover {
   background: var(--hover);
@@ -1077,9 +1050,9 @@
     margin: 0;
   }
   .cover img,
-  .cover canvas {
+  .cover video {
     height: 82%;
-    object-position: 55% top;
+    object-position: center top;
   }
   .cover::after {
     background: linear-gradient(

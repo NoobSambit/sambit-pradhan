@@ -2,7 +2,7 @@
 
 Live at [https://sambitpradhan.in](https://sambitpradhan.in).
 
-The home page at `/` opens with a skippable drawing of the profile. Press any key or scroll to skip, or use Replay intro in the footer. The landscape switches to ASCII when pressed. The speaker button opens Ronin FM. Explore eight featured projects or the full 20-project archive, follow My growth from 2018 onward, and try the HopLane and PixelProof demos. Press Ctrl+K or Cmd+K to find a section or project. Sambit OS opens the full terminal interface at `/os`. Use Minimal in the OS navigation to return.
+The home page at `/` opens with a skippable drawing of the profile. Press any key or scroll to skip, or use Replay intro in the footer. The animated banner changes with the theme. The speaker button opens Ronin FM. Explore eight featured projects or the full 20-project archive, follow My growth from 2018 onward, and try the HopLane and PixelProof demos. Press Ctrl+K or Cmd+K to find a section or project. Sambit OS opens the full terminal interface at `/os`. Use Minimal in the OS navigation to return.
 
 The design draws on [Chánh Đại](https://chanhdai.com/) for the ruled column, project accordions and growth timeline, [BearerOP](https://www.bearerop.in/) for the opening sequence, profile and activity graph, [Rakshit Sisodiya](https://rakshitsisodiya.xyz/) for the project gallery and [Matthew Hamilton](https://www.matthewhamilton.dev/) for the music player.
 

@@ -1,4 +1,7 @@
 .activity {
+  --ink: light-dark(#000, #fff);
+  --paper: light-dark(#fff, #000);
+  --low: light-dark(#818181, #8c8c8c);
   font: 10.5px/1.5 var(--mono);
   letter-spacing: 0.055em;
   color: var(--muted);
@@ -47,6 +50,15 @@
 }
 .bar div {
   border: 1px solid var(--edge);
+}
+.bar strong,
+.key [data-active="true"],
+.highlights dd {
+  color: var(--ink);
+  font-weight: 700;
+}
+.bar strong {
+  font-size: 1.15em;
 }
 .bar button {
   height: 32px;
@@ -115,7 +127,7 @@
   line-height: 1;
 }
 .days button {
-  font: 500 8px/1 var(--mono);
+  font: 700 9px/1 var(--mono);
   letter-spacing: -0.08em;
 }
 .days button:is(:focus-visible, :hover) {
@@ -131,18 +143,18 @@
 .activity [data-level="1"] {
   background: repeating-linear-gradient(
     -45deg,
-    var(--edge) 0 1px,
-    transparent 1px 3px
+    var(--low) 0 1px,
+    transparent 1px 4px
   );
-  border: 1px solid var(--edge);
+  border: 1px solid var(--low);
 }
 .activity [data-level="2"] {
   background: repeating-linear-gradient(
     -45deg,
-    var(--muted) 0 1.2px,
+    var(--secondary) 0 1.2px,
     transparent 1.2px 3px
   );
-  border: 1px solid var(--muted);
+  border: 1px solid var(--secondary);
 }
 .activity [data-level="3"] {
   background:
@@ -154,18 +166,22 @@
   color: var(--bg);
 }
 .activity [data-counts="true"] [data-level="1"] {
-  background: var(--hover);
+  background: light-dark(#dcdcdc, #353535);
   border: none;
-  color: var(--text);
+  color: var(--ink);
 }
 .activity [data-counts="true"] [data-level="2"] {
-  background: var(--edge);
+  background: light-dark(#adadad, #5c5c5c);
   border: none;
-  color: var(--text);
+  color: var(--ink);
 }
 .activity [data-counts="true"] [data-level="3"] {
   background: var(--secondary);
-  color: var(--bg);
+  color: var(--paper);
+}
+.activity [data-counts="true"] [data-level="4"] {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 :global(#top[data-intro]) .days button {
@@ -210,11 +226,9 @@
 .highlights > div {
   gap: 8px;
 }
-.highlights dd {
-  color: var(--text);
-}
 .highlights dd span {
   color: var(--muted);
+  font-weight: 400;
 }
 @media (max-width: 759px) {
   .scroller {

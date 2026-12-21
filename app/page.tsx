@@ -19,7 +19,7 @@ import {
   LuMonitor,
   LuRoute,
 } from "react-icons/lu";
-import { SiGithub } from "react-icons/si";
+import { SiGithub, SiPostgresql, SiPython, SiTypescript } from "react-icons/si";
 import { Monogram, Opening, Replay } from "@/components/minimal/Opening";
 import { Growth } from "@/components/minimal/Growth";
 import { Bench } from "@/components/minimal/Bench";
@@ -32,6 +32,7 @@ import {
   Clock,
   CopyEmail,
   ThemeSwitch,
+  ThemeProvider,
   Navigation,
   Search,
 } from "@/components/minimal/Controls";
@@ -72,10 +73,10 @@ export const metadata: Metadata = {
     ...page,
     title: page.name,
     image: {
-      url: absoluteUrl("/ink/shrine.webp"),
-      width: 1902,
-      height: 827,
-      alt: "Sambit Pradhan — A wandering samurai at a moonlit shrine",
+      url: absoluteUrl("/ink/water7.webp"),
+      width: 960,
+      height: 408,
+      alt: "Sambit Pradhan — Luffy and Zoro overlooking Water Seven at sunset",
     },
   }),
   icons: { icon: "/ink/sp.svg" },
@@ -229,23 +230,33 @@ function Profile() {
       </div>
       <div className={s.lead}>
         <p data-draw="text">
-          I build APIs in <strong>TypeScript and Python</strong>. My app for BTS
-          fans,{" "}
-          <a href="#armyverse">
-            <LuAudioLines /> ArmyVerse
-          </a>
-          , reached <strong>1,100 users</strong>.
+          I start with <strong>what people expect</strong> and work backwards to
+          the API.
+          <span className={s.context}>
+            {" "}
+            On{" "}
+            <a href="#armyverse">
+              <LuAudioLines /> ArmyVerse
+            </a>
+            , that meant protecting a fan’s listening streak when Last.fm
+            returned an incomplete history.
+          </span>
         </p>
         <p data-draw="text">
-          I’m building{" "}
+          Now I’m building{" "}
           <a href="#agent-playground">
             <LuBot /> Agent Playground
           </a>{" "}
-          to trace how AI agents use memory and{" "}
+          to see what AI agents remember and{" "}
           <a href="#hoplane">
             <LuRoute /> HopLane
           </a>{" "}
-          to match students with school vans.
+          to help school vans fill empty seats
+          <span className={s.context}>
+            {" "}
+            as students get off along the route
+          </span>
+          .
         </p>
         <div className={s.shortcuts}>
           <a href="/os" aria-label="Open Sambit OS" data-draw="box">
@@ -253,6 +264,16 @@ function Profile() {
           </a>
           <a href="#about" data-draw="text">
             About me
+          </a>
+          <a
+            className={s.tools}
+            href="#stack"
+            data-draw="icons"
+            aria-label="Tech stack: TypeScript, Python and PostgreSQL"
+          >
+            <SiTypescript /> <span>TypeScript</span>
+            <SiPython /> <span>Python</span>
+            <SiPostgresql /> <span>PostgreSQL</span>
           </a>
         </div>
       </div>
@@ -403,18 +424,20 @@ export default function Home() {
         Skip to content
       </a>
       <Opening />
-      <Header />
-      <main id="main" className={s.column}>
-        <Profile />
-        <Projects />
-        <About />
-        <Growth />
-        <Bench />
-        <Stack />
-        <Activity />
-        <Notes />
-        <Contact />
-      </main>
+      <ThemeProvider>
+        <Header />
+        <main id="main" className={s.column}>
+          <Profile />
+          <Activity />
+          <Projects />
+          <About />
+          <Growth />
+          <Bench />
+          <Stack />
+          <Notes />
+          <Contact />
+        </main>
+      </ThemeProvider>
     </div>
   );
 }

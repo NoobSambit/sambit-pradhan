@@ -1,79 +1,82 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTheme } from "./Controls";
 import s from "./Portfolio.module.css";
 
-// Sample the source once. Pointer movement only updates the mask on the cached print.
-function printAscii(image: HTMLImageElement, canvas: HTMLCanvasElement) {
-  const columns = 192,
-    rows = 52;
-  const sample = document.createElement("canvas");
-  sample.width = columns;
-  sample.height = rows;
-  const context = sample.getContext("2d");
-  const out = canvas.getContext("2d");
-  if (!context || !out) return;
-  context.drawImage(image, 0, 0, columns, rows);
-  const pixels = context.getImageData(0, 0, columns, rows).data;
-  const glyphs = "  .:;-~+=ox%8#@";
-  out.fillStyle = "#060606";
-  out.fillRect(0, 0, canvas.width, canvas.height);
-  out.font = "bold 17px monospace";
-  out.fillStyle = "#fff";
-  for (let row = 0; row < rows; row++) {
-    let line = "";
-    for (let col = 0; col < columns; col++) {
-      const luma = pixels[4 * (row * columns + col)];
-      line += glyphs[Math.floor((luma * glyphs.length) / 256)];
-    }
-    out.fillText(line, 0, row * 16 + 14, canvas.width);
-  }
-}
-
 export function Cover() {
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [ascii, setAscii] = useState(false);
+  const { light } = useTheme();
+  const scene = light ? "wano" : "water7";
+  const video = useRef<HTMLVideoElement>(null);
+  const [motion, setMotion] = useState(false);
+
+  useEffect(() => {
+    const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setMotion(!preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const clip = video.current;
+    if (!clip) return;
+    let visible = false;
+    function sync() {
+      if (!clip) return;
+      if (visible && !document.hidden) {
+        // Autoplay may be blocked by power saving settings. Keep the poster.
+        clip.play().catch(() => {});
+      } else clip.pause();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(clip);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      clip.pause();
+    };
+  }, [light, motion]);
+
   return (
-    <button
-      className={s.cover}
-      aria-label="ASCII landscape"
-      title={ascii ? "Show artwork" : "Show ASCII landscape"}
-      aria-pressed={ascii}
-      onClick={() => setAscii(!ascii)}
-      onPointerMove={(event) => {
-        if (event.pointerType === "touch") return;
-        const el = event.currentTarget,
-          box = el.getBoundingClientRect();
-        el.style.setProperty("--x", `${event.clientX - box.left}px`);
-        el.style.setProperty("--y", `${event.clientY - box.top}px`);
-      }}
-    >
+    <div className={s.cover}>
       <Image
-        src="/ink/shrine.webp"
-        width={1902}
-        height={827}
+        key={scene}
+        src={`/ink/${scene}.webp`}
+        width={960}
+        height={408}
         unoptimized
-        preload
-        alt="Samurai overlooking a waterfall and a distant torii gate in moonlight"
-        onLoad={(event) => {
-          if (canvas.current) printAscii(event.currentTarget, canvas.current);
-        }}
+        loading="eager"
+        alt={
+          light
+            ? "Luffy and Zoro under cherry blossoms in Wano"
+            : "Luffy and Zoro overlooking Water Seven at sunset"
+        }
       />
-      <canvas ref={canvas} width="1920" height="832" aria-hidden="true" />
-      <span className={s.wind} aria-hidden="true">
-        {Array.from({ length: 24 }, (_, i) => (
-          <i
-            key={i}
-            style={{
-              left: ((i * 43) % 100) + "%",
-              top: ((i * 29) % 94) + "%",
-              animationDelay: -((i * 3.7) % 9) + "s",
-              animationDuration: 6 + (i % 6) + "s",
-            }}
-          />
-        ))}
-      </span>
-    </button>
+      {motion && light !== null && (
+        <video
+          key={scene + "-clip"}
+          ref={video}
+          src={`/ink/${scene}.mp4`}
+          preload="none"
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          style={{ opacity: 0 }}
+          onPlaying={(event) => {
+            event.currentTarget.style.opacity = "1";
+          }}
+          onError={(event) => {
+            event.currentTarget.style.opacity = "0";
+          }}
+        />
+      )}
+    </div>
   );
 }

@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  useRef,
+  type ReactNode,
+} from "react";
 import {
   LuSearch,
   LuMenu,
@@ -30,13 +37,17 @@ export function Clock() {
   return <time>{now} IST</time>;
 }
 
-export function ThemeSwitch() {
-  const [light, setLight] = useState(false);
+const Theme = createContext({
+  light: null as boolean | null,
+  toggle: () => {},
+});
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const [light, setLight] = useState<boolean | null>(null);
   useEffect(() => {
     try {
       setLight(localStorage.getItem("minimal-theme") === "light");
     } catch {
-      // Storage is optional in private browsing.
+      setLight(false);
     }
   }, []);
 
@@ -49,13 +60,22 @@ export function ThemeSwitch() {
     }
   }
 
+  return <Theme.Provider value={{ light, toggle }}>{children}</Theme.Provider>;
+}
+
+export function useTheme() {
+  return useContext(Theme);
+}
+
+export function ThemeSwitch() {
+  const { light, toggle } = useTheme();
   return (
     <button
       type="button"
       className={styles.theme}
       onClick={toggle}
       aria-label="Light mode"
-      aria-pressed={light}
+      aria-pressed={!!light}
       title={light ? "Dark mode" : "Light mode"}
     >
       {light ? <LuMoon aria-hidden="true" /> : <LuSun aria-hidden="true" />}
@@ -108,8 +128,9 @@ const menu = [
 ];
 
 const sections = [
-  ...menu,
+  menu[0],
   ["activity", "GitHub activity"],
+  ...menu.slice(1),
   ["notes", "Notes from building"],
   ["contact", "Contact"],
 ];
@@ -125,7 +146,7 @@ export function Navigation() {
         (el) =>
           el.getBoundingClientRect().top <= Math.max(80, innerHeight * 0.25),
       );
-      setActive(target?.id ?? "top");
+      setActive(target?.id === "activity" ? "top" : (target?.id ?? "top"));
     };
     const outside = (e: Event) => {
       if (!nav.current?.contains(e.target as Node)) setOpen(false);

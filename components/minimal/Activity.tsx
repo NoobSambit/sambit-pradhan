@@ -108,7 +108,10 @@ export function Activity() {
       </div>
       <div className={s.inner}>
         <div className={s.bar}>
-          <span>Total: {total.toLocaleString("en-US")} // Last 12 months</span>
+          <span>
+            Total: <strong>{total.toLocaleString("en-US")}</strong> // Last 12
+            months
+          </span>
           <div>
             <button onClick={() => setCounts(false)} aria-pressed={!counts}>
               Hatch
@@ -197,7 +200,7 @@ export function Activity() {
           </div>
         </div>
         <div className={s.key}>
-          <span>
+          <span data-active={!!active}>
             {active
               ? label(active)
               : stale

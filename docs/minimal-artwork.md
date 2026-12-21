@@ -1,10 +1,14 @@
 # Minimal portfolio artwork
 
-The minimal portfolio uses monochrome illustrations from the built-in ImageGen tool. The web copies are WebP files. The OS has its own artwork.
+## Profile banner
+
+The supplied Water Seven and Wano videos appear in dark and light mode respectively. Desktop hover or keyboard focus reveals color. Touch devices show color by default. Reduced motion uses the still poster.
+
+The web copies in `public/ink/` use silent H.264 MP4 with fast start and a matching WebP poster. Both originals are 1280 × 720 with letterboxing. The encodes keep all 192 frames at 24 fps, crop to the 1280 × 544 picture and scale to 960 × 408 (Lanczos, x264 slow, CRF 25).
 
 ## Shrine above the falls
 
-`public/ink/shrine.webp` · 1902 × 827 · The interactive cover and social preview. The cover samples the light levels to draw a layer of ASCII characters. Hover to reveal a patch of the drawing or press to switch the entire landscape.
+`public/ink/shrine.webp` · 1902 × 827 · The original monochrome cover, retained as an alternate illustration.
 
 ```text
 Use case: illustration-story. Create a single BLACK AND WHITE wide landscape illustration for an artist's portfolio, aspect ratio 2.3:1. EDGE TO EDGE ART, NO text or graphic elements.
