@@ -14,33 +14,33 @@ import s from "./Growth.module.css";
 
 const chapters = [
   {
-    period: "2026 · Now",
-    title: "Making decisions I can trace",
+    period: "Now",
+    title: "Moving agent memory to PostgreSQL",
     icon: LuWaypoints,
     intro:
-      "I’ve been spending more time on the parts of a system that are hardest to see in a demo.",
+      "How do you switch databases while agents are still learning from new conversations?",
     story:
-      "In Agent Playground, a convincing answer can still come from a memory that belongs to the wrong conversation. In HopLane, a good route can still put two students in the same seat. I keep coming back to the same question. If the result looks wrong, can I reconstruct how it happened?",
-    work: ["agent-playground", "hoplane", "pixelproof"],
+      "For Agent Playground, I built a way to write to Firestore and PostgreSQL at the same time. I can copy older records, compare the two databases and see which writes failed before switching reads to PostgreSQL.",
+    work: ["agent-playground"],
   },
   {
     period: "Early 2026",
-    title: "Supporting 1,100 people on ArmyVerse",
+    title: "The first week of ArmyVerse",
     icon: LuMusic2,
     intro:
-      "The first three days after launch were mostly bug reports and quick releases.",
+      "I spent the first few days after launch fixing bugs that fans reported on X.",
     story:
-      "A playlist flow I thought was obvious needed a guided tour. Fans caught problems in sign-in, quest rewards and streaks. I spent the launch going back and forth between their messages and my code. That changed what I test before sharing a new feature.",
+      "Fans couldn’t sign in, streaks broke and the leaderboard sometimes got the scores wrong. With 1,100 people on the platform, I learned to start with the exact steps someone took before the bug appeared.",
     work: ["armyverse"],
   },
   {
     period: "Late 2025",
-    title: "A quiz found my first audience",
+    title: "From a solo quiz to team competitions",
     icon: LuGitBranch,
     intro:
-      "I shared FanGate on X. More than 500 people tried it in roughly a day.",
+      "People shared their FanGate scorecards. Some came back to compete in teams.",
     story:
-      "All you needed was a Last.fm username and a few answers about BTS. People shared their scorecards, and I had an audience for a second experiment. With ARMYBATTLES I had to keep team scores fair across hours of listening and decide when results were final.",
+      "FanGate could calculate a score in one request. For ARMYBATTLES I wrote scheduled checks that matched plays to a host’s playlist, updated team totals and froze the standings when the competition ended.",
     work: ["fangate", "armybattles"],
   },
   {

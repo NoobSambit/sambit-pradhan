@@ -574,9 +574,6 @@
   min-height: 92px;
   white-space: nowrap;
 }
-.role {
-  animation: fade 0.5s both;
-}
 .signature {
   gap: 9px;
   color: #a4a4a4;
@@ -966,7 +963,7 @@
 .invite .copy:hover {
   background: var(--hover);
 }
-@media (max-width: 1330px) {
+@media (max-width: 1400px) {
   .actions .search kbd {
     display: none;
   }
@@ -991,7 +988,7 @@
     padding: 0 9px;
   }
 }
-@media (max-width: 925px) {
+@media (max-width: 985px) {
   .nav {
     position: static;
     transform: none;
@@ -1127,8 +1124,12 @@
   }
 }
 @media (max-width: 495px) {
-  .signature h1 span {
+  .signature > span,
+  .signature a {
     display: none;
+  }
+  .signature h1 {
+    font-size: 28px;
   }
   .actions {
     gap: 2px;

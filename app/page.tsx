@@ -12,7 +12,8 @@ import {
   LuCodeXml,
   LuGraduationCap,
   LuTerminal,
-  LuBox,
+  LuDumbbell,
+  LuSwords,
   LuBot,
   LuMail,
   LuMonitor,
@@ -29,7 +30,6 @@ import { Player } from "@/components/minimal/Player";
 import { Seascape } from "@/components/minimal/Seascape";
 import {
   Clock,
-  Roles,
   CopyEmail,
   ThemeSwitch,
   Navigation,
@@ -38,12 +38,13 @@ import {
 import { Projects, Stack } from "@/components/minimal/Work";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { email, github, linkedIn, allProjects } from "@/data/minimal";
+import { getProjectCanonicalPath } from "@/lib/projects";
 import {
   absoluteUrl,
   buildPageMetadata,
-  DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
   PERSON_NAME,
+  PRIMARY_ROLE,
   webPageEntity,
 } from "@/lib/seo";
 import s from "@/components/minimal/Portfolio.module.css";
@@ -63,7 +64,8 @@ const handwriting = Caveat({
 const page = {
   path: "/",
   name: DEFAULT_TITLE,
-  description: DEFAULT_DESCRIPTION,
+  description:
+    "Sambit Pradhan is a backend engineer in Kolkata. Explore Agent Playground, HopLane and ArmyVerse, a platform he built for 1,100 BTS fans.",
 };
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -179,11 +181,9 @@ function Profile() {
             unoptimized
           />
           <div className={s.name}>
-            <Roles />
+            <span data-draw="text">{PRIMARY_ROLE}</span>
             <div className={s.signature}>
-              <h1 aria-label={PERSON_NAME} data-draw="text">
-                Sambit<span> Pradhan</span>
-              </h1>
+              <h1 data-draw="text">{PERSON_NAME}</h1>
               <span>aka</span>
               <a
                 href={github}
@@ -229,25 +229,30 @@ function Profile() {
       </div>
       <div className={s.lead}>
         <p data-draw="text">
-          I build <strong>backend systems, apps, and developer tools.</strong>
+          I build APIs in <strong>TypeScript and Python</strong>. My app for BTS
+          fans,{" "}
+          <a href="#armyverse">
+            <LuAudioLines /> ArmyVerse
+          </a>
+          , reached <strong>1,100 users</strong>.
         </p>
         <p data-draw="text">
-          Right now I’m building{" "}
+          I’m building{" "}
           <a href="#agent-playground">
             <LuBot /> Agent Playground
           </a>{" "}
-          to trace what AI agents remember and{" "}
+          to trace how AI agents use memory and{" "}
           <a href="#hoplane">
             <LuRoute /> HopLane
           </a>{" "}
-          to match school pickups with drivers already going that way.
+          to match students with school vans.
         </p>
         <div className={s.shortcuts}>
           <a href="/os" aria-label="Open Sambit OS" data-draw="box">
             <LuTerminal /> Sambit OS
           </a>
-          <a href="#projects" data-draw="text">
-            Projects
+          <a href="#about" data-draw="text">
+            About me
           </a>
         </div>
       </div>
@@ -260,55 +265,55 @@ function About() {
     <section id="about" className={s.bio}>
       <header>
         <h2>About me</h2>
-        <span>Based in India</span>
+        <span>VIT Vellore · 2026</span>
       </header>
       <div className={s.split}>
         <div>
           <p>
-            I’m Sambit. I studied computer science at{" "}
-            <strong>VIT Vellore</strong> and spent a lot of my time outside
-            class building things for other BTS fans.
-          </p>
-          <p>
-            It started with{" "}
+            In college, I made a BTS quiz for other fans on X. All you needed to
+            play{" "}
             <a href="#fangate">
               <LuTicket /> FanGate
-            </a>
-            , a quiz that more than <strong>500 people</strong> played in a day.
-            By the time{" "}
-            <a href="#armyverse">
-              <LuAudioLines /> ArmyVerse
             </a>{" "}
-            reached <strong>1,100 users</strong>, I was working out how to keep
-            a fan’s listening streak intact when Last.fm sent back an incomplete
-            history.
+            was a Last.fm username. More than <strong>500 people</strong> tried
+            it in a day.
           </p>
           <p>
-            I like figuring out those rules. I also spend an unreasonable amount
-            of time tuning my Linux desktop. That’s how I ended up building{" "}
-            <a href="#hyprnotch">Hyprnotch</a> in Rust and Qt.
+            Then I built{" "}
+            <a href="#armybattles">
+              <LuSwords /> ARMYBATTLES
+            </a>{" "}
+            so teams could compete over a playlist. What if someone played the
+            winning song before the deadline but Last.fm reported it late? I
+            love working out how the backend should handle cases like that.
+          </p>
+          <p>
+            I also spend an unreasonable amount of time tweaking my Linux
+            desktop. At some point that turned into{" "}
+            <a href="#hyprnotch">Hyprnotch</a>, a desktop notch I’m building in
+            Rust and Qt.
           </p>
         </div>
         <aside>
-          <h3>On my desk</h3>
-          <a href="#agent-playground">
+          <h3>Case studies</h3>
+          <a href={getProjectCanonicalPath("agent-playground")}>
             <LuBot />
             <span>
-              <strong>Agent Playground</strong>Tracing an agent’s memory
+              <strong>Agent Playground</strong>How agents recall a chat
             </span>
             <LuArrowUpRight />
           </a>
-          <a href="#hoplane">
-            <LuRoute />
+          <a href={getProjectCanonicalPath("armyverse")}>
+            <LuAudioLines />
             <span>
-              <strong>HopLane</strong>Matching school pickups
+              <strong>ArmyVerse</strong>Verifying listening streaks
             </span>
             <LuArrowUpRight />
           </a>
-          <a href="#pixelproof">
-            <LuBox />
+          <a href={getProjectCanonicalPath("gym-tracker")}>
+            <LuDumbbell />
             <span>
-              <strong>PixelProof</strong>Measuring UI differences
+              <strong>Gym Tracker</strong>Recovering a workout offline
             </span>
             <LuArrowUpRight />
           </a>
@@ -316,7 +321,7 @@ function About() {
       </div>
       <div className={s.facts}>
         <span>
-          <LuGraduationCap /> B.Tech CSE · 2026
+          <LuGraduationCap /> B.Tech CSE · Bioinformatics
         </span>
         <span>
           <LuTerminal /> Arch Linux · Neovim
@@ -342,9 +347,9 @@ function Contact() {
         </header>
         <div className={s.invite}>
           <p>
-            I’m looking for a backend or full-stack role on a product team. If
-            you’re hiring, tell me about the hardest problem your team is
-            working on.
+            I’m looking for my first backend or full-stack role. If you’re
+            hiring, I’d love to hear what your team is building and where I
+            could help.
           </p>
           <div>
             <a href={"mailto:" + email}>
@@ -401,12 +406,12 @@ export default function Home() {
       <Header />
       <main id="main" className={s.column}>
         <Profile />
-        <Activity />
-        <About />
         <Projects />
+        <About />
         <Growth />
         <Bench />
         <Stack />
+        <Activity />
         <Notes />
         <Contact />
       </main>

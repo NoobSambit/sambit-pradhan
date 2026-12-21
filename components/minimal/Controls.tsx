@@ -10,7 +10,6 @@ import {
   LuMoon,
   LuSun,
 } from "react-icons/lu";
-import { PRIMARY_ROLE } from "@/lib/seo";
 import styles from "./Portfolio.module.css";
 
 const time = new Intl.DateTimeFormat("en-US", {
@@ -19,30 +18,6 @@ const time = new Intl.DateTimeFormat("en-US", {
   minute: "2-digit",
   hour12: true,
 });
-
-const roles = [
-  PRIMARY_ROLE,
-  "Full-stack Developer",
-  "Linux Tinkerer",
-  "BTS Fan",
-];
-
-export function Roles() {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const timer = window.setInterval(() => {
-      if (!motion.matches && !document.hidden)
-        setIndex((i) => (i + 1) % roles.length);
-    }, 5400);
-    return () => window.clearInterval(timer);
-  }, []);
-  return (
-    <span className={styles.role} data-draw="text" key={index}>
-      {roles[index]}
-    </span>
-  );
-}
 
 export function Clock() {
   const [now, setNow] = useState("--:-- --");
@@ -123,34 +98,34 @@ export function CopyEmail({ address }: { address: string }) {
   );
 }
 
-const sections = [
+const menu = [
   ["top", "Home"],
-  ["activity", "Activity"],
-  ["about", "About"],
   ["projects", "Projects"],
+  ["about", "About"],
   ["growth", "Growth"],
   ["lab", "Lab"],
   ["stack", "Stack"],
-  ["contact", "Contact"],
 ];
 
-const menu = sections.filter(([id]) =>
-  ["top", "projects", "growth", "lab", "stack"].includes(id),
-);
+const sections = [
+  ...menu,
+  ["activity", "GitHub activity"],
+  ["notes", "Notes from building"],
+  ["contact", "Contact"],
+];
 
 export function Navigation() {
   const [active, setActive] = useState("top");
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => {
-    const targets = menu.map(([id]) => document.getElementById(id)!);
+    const targets = sections.map(([id]) => document.getElementById(id)!);
     const update = () => {
-      const end =
-        innerHeight + scrollY >= document.documentElement.scrollHeight - 3;
-      const target = targets
-        .filter((el) => el.getBoundingClientRect().top < innerHeight * 0.34)
-        .pop();
-      setActive(end ? "stack" : (target?.id ?? "top"));
+      const target = targets.findLast(
+        (el) =>
+          el.getBoundingClientRect().top <= Math.max(80, innerHeight * 0.25),
+      );
+      setActive(target?.id ?? "top");
     };
     const outside = (e: Event) => {
       if (!nav.current?.contains(e.target as Node)) setOpen(false);

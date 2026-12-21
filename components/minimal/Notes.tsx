@@ -27,7 +27,7 @@ export function Notes() {
     setIndex((index + by + notes.length) % notes.length);
   }
   return (
-    <section className={s.journal} aria-label="Notes from building">
+    <section id="notes" className={s.journal} aria-label="Notes from building">
       <header>
         <h2>Notes from building</h2>
         <span>

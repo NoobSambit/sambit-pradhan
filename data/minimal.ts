@@ -39,13 +39,12 @@ export const featured: Project[] = [
     ...documented("agent-playground"),
     category: "AI",
     period: "2025 – now",
-    summary:
-      "A multi-agent workspace where you can trace a reply back to its source.",
+    summary: "Inspect and correct the memories behind an AI agent’s replies.",
     detail:
-      "When an agent gets a fact about me wrong, I want to know where it picked that up. I built a timeline that connects a reply to the conversation, memories and library entries that informed it.",
+      "If an agent gets my name wrong, where did it learn that name? I built a timeline that shows the messages, saved memories and library entries the agent used for each reply.",
     notes: [
-      "Each agent has its own identity, relationships and memory. Correcting a memory changes what the agent can recall in the next conversation.",
-      "The same workflow can run against Ollama, Groq or Gemini. Each run records the provider, evaluation and any repair attempts.",
+      "Each agent keeps its own memories and relationships. Correct a memory and the agent can use the correction in the next chat.",
+      "Run the same task with Ollama, Groq or Gemini and inspect each run’s evaluation and repair attempts.",
     ],
   },
   {
@@ -53,13 +52,12 @@ export const featured: Project[] = [
     name: "HopLane",
     category: "Platforms",
     period: "In development",
-    summary:
-      "School transport with route matching and seat reservations between stops.",
+    summary: "Book a school van seat for just the stops a student rides.",
     detail:
       "A van can be full on the way to one school and half empty a few streets later. I model a booking as a stretch of the route so the driver can reuse a seat after a drop-off.",
     notes: [
-      "The matcher ranks pickup and drop-off positions, then checks the latest seat inventory before a family can reserve.",
-      "I checked 36,100 pairs of trips on a 20-stop route against the individual segments each rider would occupy.",
+      "The matcher ranks possible pickup and drop-off points. Before confirming a booking, it checks seat availability on every leg of the trip.",
+      "I tested all 36,100 pairs of trips on a 20-stop route, including trips where one student boards at the stop where another gets off.",
     ],
     stack: ["TypeScript", "NestJS", "PostgreSQL", "PostGIS", "Flutter"],
     lab: "seats",
@@ -68,13 +66,12 @@ export const featured: Project[] = [
     ...documented("armyverse"),
     category: "Platforms",
     period: "2025 – 2026",
-    summary:
-      "A place for 1,100 BTS fans to make playlists, write and play together.",
+    summary: "Spotify playlists and daily listening quests for 1,100 BTS fans.",
     detail:
       "People who played my first music quiz kept coming back for competitions. I gave them one place to build a playlist around a favorite era, publish posts and take on a daily listening quest.",
     notes: [
       "The playlist builder works with a catalog of over 1,000 tracks. I split large Spotify exports into batches of 100.",
-      "Quest checks read through Last.fm history and preserve earned progress when a later request returns fewer plays.",
+      "If Last.fm returns an incomplete listening history, fans keep the progress they’ve already earned.",
     ],
     demo: "https://armyverse.vercel.app/",
   },
@@ -83,7 +80,7 @@ export const featured: Project[] = [
     name: "DaanSetu",
     category: "Platforms",
     period: "2025 – 2026",
-    summary: "Donations, volunteering and payments for Indian nonprofits.",
+    summary: "Track donations from checkout to payout for Indian nonprofits.",
     detail:
       "I wanted a donor to be able to follow a contribution and an NGO to reconcile it. Those two views have to agree even if someone closes the checkout tab or a payment gets refunded.",
     notes: [
@@ -98,8 +95,7 @@ export const featured: Project[] = [
     name: "PixelProof",
     category: "Tools",
     period: "2026",
-    summary:
-      "A coding-agent skill that measures where a frontend diverges from its mockup.",
+    summary: "A coding agent skill that compares a working UI to its mockup.",
     detail:
       "I gave two fresh coding agents the same dashboard image. One used its normal workflow. The other had to identify the regions of the page, capture them in Chromium and check the controls after each repair.",
     notes: [
@@ -130,8 +126,7 @@ export const featured: Project[] = [
     name: "Hyprnotch",
     category: "Tools",
     period: "In development",
-    summary:
-      "A native, keyboard-friendly desktop notch for Arch Linux and Hyprland.",
+    summary: "A keyboard-controlled desktop notch for Hyprland.",
     detail:
       "I spend most of my day in Hyprland. I wanted a small surface that could sit on the display edge, float above a window, or get out of my way while I work.",
     notes: [
